@@ -1,0 +1,15 @@
+import type { MetadataRoute } from "next";
+import { getSitemapEntries } from "@/lib/content";
+import { STATIC_PAGE_SLUGS } from "@/lib/content/default-pages";
+import { isIndexable } from "@/lib/env";
+import { absoluteUrl } from "@/lib/urls";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (!isIndexable) return [];
+  const entries = await getSitemapEntries();
+  const seen = new Set<string>();
+  const all = [{ path: "/" }, { path: "/games" }, ...STATIC_PAGE_SLUGS.map((s) => ({ path: `/${s}` })), ...entries];
+  return all
+    .filter((e) => !seen.has(e.path) && seen.add(e.path))
+    .map((e) => ({ url: absoluteUrl(e.path), ...("lastModified" in e && e.lastModified ? { lastModified: e.lastModified } : {}) }));
+}

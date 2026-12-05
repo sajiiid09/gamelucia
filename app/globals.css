@@ -1,0 +1,302 @@
+/* Hallmark · v2.0.0 · theme: custom · idea: "every guide is a dated field report from Leonida — the test record is the masthead of each page" · vibe: "night-drive editorial, tested, exact, unhurried" · genre: editorial · axes: light/display-condensed/chromatic-rose · posture: night chrome over cool paper */
+/* critique: chrome is near-black-navy with one sunset rose; reading surfaces are cool paper, not cream; no cards, rules only; labels in sentence case */
+/* waivers: 3 (accent side rule marks the quick answer and callouts: a functional signal readers scan for, not decoration) */
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Tokens. Source of truth for colour, type, spacing. See DESIGN.md.
+   ------------------------------------------------------------------ */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
+
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.1875rem; --text-xl: 1.5rem; --text-2xl: 1.875rem;
+  --text-display: clamp(2.5rem, 4.2vw + 1rem, 4.75rem);
+  --text-display-s: clamp(2rem, 2.6vw + 1rem, 3.25rem);
+  --text-section: clamp(1.625rem, 1.2vw + 1.1rem, 2.25rem);
+  --text-title: clamp(1.25rem, 0.6vw + 1rem, 1.5rem);
+  --text-reading: clamp(1.0625rem, 0.2vw + 1rem, 1.1875rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms; --dur-short: 200ms;
+
+  --container: 1320px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --measure: 68ch;
+  --section-gap: clamp(56px, 7vw, 104px);
+
+  /* Paper (reading surfaces) */
+  --color-paper: oklch(97.4% 0.004 235);
+  --color-paper-2: oklch(94.6% 0.006 235);
+  --color-paper-3: oklch(90.5% 0.009 235);
+  --color-ink: oklch(21% 0.028 258);
+  --color-ink-2: oklch(33% 0.026 258);
+  --color-muted: oklch(46% 0.02 258);
+  --color-rule: oklch(86.5% 0.01 240);
+  --color-rule-strong: oklch(21% 0.028 258);
+
+  /* Sunset rose: the one accent */
+  --color-accent: oklch(65% 0.205 12);
+  --color-accent-ink: oklch(49% 0.19 14);
+  --color-on-accent: oklch(17% 0.03 262);
+  --color-focus: oklch(66% 0.16 232);
+
+
+  /* Night surface values */
+  --night-paper: oklch(17.5% 0.03 262);
+  --night-paper-2: oklch(21.5% 0.033 262);
+  --night-paper-3: oklch(27% 0.034 262);
+  --night-ink: oklch(95.5% 0.008 80);
+  --night-ink-2: oklch(86% 0.012 80);
+  --night-muted: oklch(73% 0.02 255);
+  --night-rule: oklch(33% 0.03 262);
+  --night-rule-strong: oklch(95.5% 0.008 80);
+  --night-accent-ink: oklch(75% 0.15 12);
+
+  --color-error: oklch(52% 0.19 27);
+  --color-success: oklch(50% 0.12 150);
+
+  --font-display: var(--font-antonio), "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-body: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-ui: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+
+  --radius: 2px;
+  --rule-hair: 1px;
+  --tracking-display: -0.005em;
+}
+
+/* Night surface: masthead, homepage lead band, game hubs, footer */
+[data-surface="night"] {
+  --color-paper: var(--night-paper);
+  --color-paper-2: var(--night-paper-2);
+  --color-paper-3: var(--night-paper-3);
+  --color-ink: var(--night-ink);
+  --color-ink-2: var(--night-ink-2);
+  --color-muted: var(--night-muted);
+  --color-rule: var(--night-rule);
+  --color-rule-strong: var(--night-rule-strong);
+  --color-accent-ink: var(--night-accent-ink);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-paper-2: var(--color-paper-2);
+  --color-paper-3: var(--color-paper-3);
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-muted: var(--color-muted);
+  --color-rule: var(--color-rule);
+  --color-rule-strong: var(--color-rule-strong);
+  --color-accent: var(--color-accent);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-on-accent: var(--color-on-accent);
+  --color-focus: var(--color-focus);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-ui: var(--font-ui);
+  --radius-xs: var(--radius);
+}
+
+@layer base {
+/* ------------------------------------------------------------------ Base */
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--space-xl);
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(h1, h2, h3, h4) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+:where(p, li) {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+:where(a, button, summary, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  transition: none;
+}
+
+html {
+  scrollbar-color: var(--color-muted) var(--color-paper-2);
+}
+
+:where(a, button, summary):active {
+  opacity: 0.8;
+}
+
+:where(button, input, select):disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+}
+
+@layer components {
+/* ------------------------------------------------------------------ Layout primitives */
+.container-site {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-lg);
+}
+
+.section-gap {
+  padding-block: var(--section-gap);
+}
+
+/* Linked headline: underline appears on hover, colour never shifts layout */
+.headline-link {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size var(--dur-short) var(--ease-out);
+}
+.headline-link:hover {
+  background-size: 100% 1px;
+}
+
+.link-accent {
+  color: var(--color-accent-ink);
+  text-decoration-line: underline;
+}
+.link-accent:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ------------------------------------------------------------------ Reading (Portable Text) */
+.prose-reading {
+  font-family: var(--font-body);
+  font-size: var(--text-reading);
+  line-height: 1.68;
+  color: var(--color-ink);
+  font-optical-sizing: auto;
+}
+.prose-reading > * + * {
+  margin-top: 1.1em;
+}
+.prose-reading h2 {
+  font-size: var(--text-section);
+  margin-top: 2em;
+  padding-top: 0.6em;
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+.prose-reading h3 {
+  font-size: var(--text-title);
+  margin-top: 1.6em;
+}
+.prose-reading a {
+  color: var(--color-accent-ink);
+}
+.prose-reading blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: var(--space-lg);
+  font-style: italic;
+  color: var(--color-ink-2);
+}
+.prose-reading ul,
+.prose-reading ol {
+  padding-left: 1.25em;
+}
+.prose-reading ul {
+  list-style: disc;
+}
+.prose-reading ol {
+  list-style: decimal;
+}
+.prose-reading li + li {
+  margin-top: 0.35em;
+}
+.prose-reading li::marker {
+  color: var(--color-muted);
+}
+
+/* Native disclosure without a JS dependency */
+details > summary {
+  cursor: pointer;
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ Ads: reserved boxes, no CLS */
+.ad-slot {
+  padding-block: var(--space-md);
+}
+.ad-box {
+  min-height: var(--ad-min);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ad-slot[data-debug] .ad-box {
+  outline: 1px dashed var(--color-rule);
+}
+@media (min-width: 1024px) {
+  .ad-box {
+    min-height: var(--ad-min-lg);
+  }
+}
