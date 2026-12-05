@@ -1,82 +1,120 @@
-/* Hallmark · v2.0.0 · theme: custom · idea: "every guide is a dated field report from Leonida — the test record is the masthead of each page" · vibe: "night-drive editorial, tested, exact, unhurried" · genre: editorial · axes: light/display-condensed/chromatic-rose · posture: night chrome over cool paper */
-/* critique: chrome is near-black-navy with one sunset rose; reading surfaces are cool paper, not cream; no cards, rules only; labels in sentence case */
-/* waivers: 3 (accent side rule marks the quick answer and callouts: a functional signal readers scan for, not decoration) */
+/* GameLucia theme: Vice City sunset. Gaming-portal density (IGN / GameRant / GameSpot structure), GTA VI palette. See DESIGN.md. */
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
    Tokens. Source of truth for colour, type, spacing. See DESIGN.md.
+   Light is the base; dark applies via [data-theme="dark"] or the OS
+   preference when the reader has not chosen. Chrome (header, footer)
+   is always dark through [data-surface="night"].
    ------------------------------------------------------------------ */
 :root {
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
 
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.1875rem; --text-xl: 1.5rem; --text-2xl: 1.875rem;
-  --text-display: clamp(2.5rem, 4.2vw + 1rem, 4.75rem);
-  --text-display-s: clamp(2rem, 2.6vw + 1rem, 3.25rem);
-  --text-section: clamp(1.625rem, 1.2vw + 1.1rem, 2.25rem);
-  --text-title: clamp(1.25rem, 0.6vw + 1rem, 1.5rem);
-  --text-reading: clamp(1.0625rem, 0.2vw + 1rem, 1.1875rem);
+  --text-display: clamp(2.25rem, 3.4vw + 1rem, 4rem);
+  --text-display-s: clamp(1.875rem, 2.2vw + 1rem, 3rem);
+  --text-section: clamp(1.5rem, 1vw + 1.1rem, 2.125rem);
+  --text-title: clamp(1.1875rem, 0.5vw + 1rem, 1.4375rem);
+  --text-reading: clamp(1.0625rem, 0.2vw + 1rem, 1.1563rem);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-micro: 120ms; --dur-short: 200ms;
+  --dur-micro: 120ms; --dur-short: 220ms;
 
-  --container: 1320px;
-  --gutter: clamp(16px, 4vw, 48px);
-  --measure: 68ch;
-  --section-gap: clamp(56px, 7vw, 104px);
+  --container: 1280px;
+  --gutter: clamp(16px, 3vw, 40px);
+  --measure: 46rem;
+  --section-gap: clamp(40px, 5vw, 72px);
 
-  /* Paper (reading surfaces) */
-  --color-paper: oklch(97.4% 0.004 235);
-  --color-paper-2: oklch(94.6% 0.006 235);
-  --color-paper-3: oklch(90.5% 0.009 235);
-  --color-ink: oklch(21% 0.028 258);
-  --color-ink-2: oklch(33% 0.026 258);
-  --color-muted: oklch(46% 0.02 258);
-  --color-rule: oklch(86.5% 0.01 240);
-  --color-rule-strong: oklch(21% 0.028 258);
+  /* Sunset palette (theme-independent) */
+  --sun-pink: oklch(66% 0.235 357);
+  --sun-orange: oklch(75% 0.175 52);
+  --sun-violet: oklch(50% 0.21 300);
+  --sunset: linear-gradient(90deg, var(--sun-violet) 0%, var(--sun-pink) 45%, var(--sun-orange) 100%);
+  --scrim: linear-gradient(180deg, oklch(10% 0.03 290 / 0) 30%, oklch(10% 0.03 290 / 0.55) 60%, oklch(10% 0.03 290 / 0.92) 100%);
 
-  /* Sunset rose: the one accent */
-  --color-accent: oklch(65% 0.205 12);
-  --color-accent-ink: oklch(49% 0.19 14);
-  --color-on-accent: oklch(17% 0.03 262);
-  --color-focus: oklch(66% 0.16 232);
+  /* Light */
+  --light-paper: oklch(97.2% 0.006 310);
+  --light-paper-2: oklch(100% 0 0);
+  --light-paper-3: oklch(92.5% 0.01 310);
+  --light-ink: oklch(19% 0.03 290);
+  --light-ink-2: oklch(34% 0.03 290);
+  --light-muted: oklch(48% 0.025 290);
+  --light-rule: oklch(89% 0.012 310);
+  --light-rule-strong: oklch(19% 0.03 290);
+  --light-accent-ink: oklch(52% 0.22 357);
 
+  /* Dark */
+  --dark-paper: oklch(15.5% 0.032 288);
+  --dark-paper-2: oklch(20% 0.038 288);
+  --dark-paper-3: oklch(26% 0.04 288);
+  --dark-ink: oklch(96% 0.008 320);
+  --dark-ink-2: oklch(85% 0.014 310);
+  --dark-muted: oklch(70% 0.03 295);
+  --dark-rule: oklch(30% 0.04 288);
+  --dark-rule-strong: oklch(96% 0.008 320);
+  --dark-accent-ink: oklch(76% 0.16 357);
 
-  /* Night surface values */
-  --night-paper: oklch(17.5% 0.03 262);
-  --night-paper-2: oklch(21.5% 0.033 262);
-  --night-paper-3: oklch(27% 0.034 262);
-  --night-ink: oklch(95.5% 0.008 80);
-  --night-ink-2: oklch(86% 0.012 80);
-  --night-muted: oklch(73% 0.02 255);
-  --night-rule: oklch(33% 0.03 262);
-  --night-rule-strong: oklch(95.5% 0.008 80);
-  --night-accent-ink: oklch(75% 0.15 12);
+  --color-paper: var(--light-paper);
+  --color-paper-2: var(--light-paper-2);
+  --color-paper-3: var(--light-paper-3);
+  --color-ink: var(--light-ink);
+  --color-ink-2: var(--light-ink-2);
+  --color-muted: var(--light-muted);
+  --color-rule: var(--light-rule);
+  --color-rule-strong: var(--light-rule-strong);
+  --color-accent: var(--sun-pink);
+  --color-accent-ink: var(--light-accent-ink);
+  --color-on-accent: oklch(14% 0.03 290);
+  --color-focus: oklch(70% 0.15 220);
 
-  --color-error: oklch(52% 0.19 27);
-  --color-success: oklch(50% 0.12 150);
+  --color-error: oklch(55% 0.2 27);
+  --color-success: oklch(55% 0.13 150);
 
   --font-display: var(--font-antonio), "Arial Narrow", ui-sans-serif, sans-serif;
-  --font-body: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-body: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   --font-ui: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
 
-  --radius: 2px;
+  --radius: 6px;
   --rule-hair: 1px;
-  --tracking-display: -0.005em;
+  --tracking-display: 0;
+  color-scheme: light;
 }
 
-/* Night surface: masthead, homepage lead band, game hubs, footer */
+/* Dark tokens: explicit choice, OS preference, and the always-dark chrome */
+[data-theme="dark"],
 [data-surface="night"] {
-  --color-paper: var(--night-paper);
-  --color-paper-2: var(--night-paper-2);
-  --color-paper-3: var(--night-paper-3);
-  --color-ink: var(--night-ink);
-  --color-ink-2: var(--night-ink-2);
-  --color-muted: var(--night-muted);
-  --color-rule: var(--night-rule);
-  --color-rule-strong: var(--night-rule-strong);
-  --color-accent-ink: var(--night-accent-ink);
+  --color-paper: var(--dark-paper);
+  --color-paper-2: var(--dark-paper-2);
+  --color-paper-3: var(--dark-paper-3);
+  --color-ink: var(--dark-ink);
+  --color-ink-2: var(--dark-ink-2);
+  --color-muted: var(--dark-muted);
+  --color-rule: var(--dark-rule);
+  --color-rule-strong: var(--dark-rule-strong);
+  --color-accent-ink: var(--dark-accent-ink);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-paper: var(--dark-paper);
+    --color-paper-2: var(--dark-paper-2);
+    --color-paper-3: var(--dark-paper-3);
+    --color-ink: var(--dark-ink);
+    --color-ink-2: var(--dark-ink-2);
+    --color-muted: var(--dark-muted);
+    --color-rule: var(--dark-rule);
+    --color-rule-strong: var(--dark-rule-strong);
+    --color-accent-ink: var(--dark-accent-ink);
+    color-scheme: dark;
+  }
+}
+[data-surface="night"] {
   background-color: var(--color-paper);
   color: var(--color-ink);
+}
+/* Header and footer sit a step darker than any page surface, in both modes */
+.chrome {
+  background-color: oklch(11.5% 0.03 288);
 }
 
 @theme inline {
@@ -108,7 +146,7 @@ body {
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: var(--space-xl);
+  scroll-padding-top: 7.5rem;
 }
 
 body {
@@ -124,7 +162,7 @@ body {
 
 :where(h1, h2, h3, h4) {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.04;
   letter-spacing: var(--tracking-display);
   text-wrap: balance;
@@ -226,9 +264,17 @@ img {
 }
 .prose-reading h2 {
   font-size: var(--text-section);
-  margin-top: 2em;
-  padding-top: 0.6em;
-  border-top: var(--rule-hair) solid var(--color-rule);
+  margin-top: 1.9em;
+  padding-left: 0.55em;
+  border-left: 5px solid var(--color-accent);
+  scroll-margin-top: var(--space-xl);
+}
+.prose-reading h3 {
+  scroll-margin-top: var(--space-xl);
+}
+.prose-reading strong {
+  font-weight: 700;
+  color: var(--color-ink);
 }
 .prose-reading h3 {
   font-size: var(--text-title);
@@ -236,6 +282,7 @@ img {
 }
 .prose-reading a {
   color: var(--color-accent-ink);
+  font-weight: 600;
 }
 .prose-reading blockquote {
   border-left: 3px solid var(--color-accent);
@@ -258,6 +305,90 @@ img {
 }
 .prose-reading li::marker {
   color: var(--color-muted);
+}
+
+
+/* ------------------------------------------------------------------ Portal pieces */
+.sunset-bar {
+  background-image: linear-gradient(90deg, var(--sun-pink), var(--sun-orange));
+  color: var(--color-on-accent);
+}
+.sunset-text {
+  background-image: linear-gradient(90deg, var(--sun-pink), var(--sun-orange));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Category tag: slanted like an in-game HUD label */
+.chip {
+  display: inline-flex;
+  width: fit-content;
+  align-self: flex-start;
+  align-items: center;
+  padding: 0.2em 0.65em;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-on-accent);
+  background-image: linear-gradient(90deg, var(--sun-pink), var(--sun-orange));
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+.card {
+  background-color: var(--color-paper-2);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+:where([data-theme="light"], :root:not([data-theme="dark"])) .card {
+  box-shadow: 0 1px 2px oklch(20% 0.03 290 / 0.06), 0 4px 16px oklch(20% 0.03 290 / 0.05);
+}
+
+/* Image zoom on card hover; the box never changes size */
+.zoom img {
+  transition: transform 500ms var(--ease-out);
+}
+.group:hover .zoom img {
+  transform: scale(1.04);
+}
+
+.scrim {
+  background-image: var(--scrim);
+}
+
+/* Section heading with a sunset underline stub */
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  background-image: var(--sunset);
+  opacity: 0.9;
+  border-radius: 2px;
+}
+
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Theme toggle shows the icon for the mode you would switch to */
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-toggle .icon-sun { display: block; }
+  :root:not([data-theme]) .theme-toggle .icon-moon { display: none; }
 }
 
 /* Native disclosure without a JS dependency */
@@ -285,6 +416,9 @@ details > summary::-webkit-details-marker {
 /* ------------------------------------------------------------------ Ads: reserved boxes, no CLS */
 .ad-slot {
   padding-block: var(--space-md);
+}
+.ad-slot[data-debug] .ad-box {
+  background-color: var(--color-paper-3);
 }
 .ad-box {
   min-height: var(--ad-min);

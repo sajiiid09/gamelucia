@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { StoryCard, StoryRow } from "@/components/listing/StoryCard";
+import { StoryOverlay, StoryRow } from "@/components/listing/StoryCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getArticles, getCategory, getCategoryParams, getGame } from "@/lib/content";
 import { PLACEHOLDER, orPlaceholder } from "@/lib/params";
@@ -46,22 +46,22 @@ export default async function CategoryPage({ params }: PageProps<"/games/[game]/
     <div className="container-site pt-6 pb-[var(--section-gap)]">
       <Breadcrumbs items={[{ name: "Games", path: "/games" }, { name: game.shortTitle, path: gameHref(game) }, { name: c.title, path: categoryHref(c) }]} />
 
-      <header className="grid-12 mt-6 gap-y-4 border-b-2 border-rule-strong pb-8">
-        <h1 className="col-span-12 text-[length:var(--text-display)] lg:col-span-7">
+      <header className="grid-12 mt-6 gap-y-4 border-b border-rule pb-8">
+        <h1 className="col-span-12 text-[length:var(--text-display)] uppercase lg:col-span-7">
           {game.shortTitle} {c.title.toLowerCase()}
         </h1>
         <div className="col-span-12 self-end lg:col-span-5">
-          {c.description ? <p className="font-body text-xl text-ink-2">{c.description}</p> : null}
+          {c.description ? <p className="text-xl text-ink-2">{c.description}</p> : null}
           <p className="mt-2 text-sm text-muted">{articles.length === 1 ? "1 guide" : `${articles.length} guides`}</p>
         </div>
       </header>
 
       {siblings.length ? (
         <nav aria-label={`Other ${game.shortTitle} sections`} className="mt-4">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <ul className="flex flex-wrap gap-2 text-sm">
             {siblings.map((s) => (
               <li key={s.slug}>
-                <Link href={categoryHref(s)} className="text-ink-2 underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink">
+                <Link href={categoryHref(s)} className="inline-block rounded-full border border-rule bg-paper-2 px-4 py-1.5 font-semibold text-ink-2 hover:border-accent hover:text-accent-ink">
                   {s.title}
                 </Link>
               </li>
@@ -73,7 +73,7 @@ export default async function CategoryPage({ params }: PageProps<"/games/[game]/
       {top ? (
         <div className="grid-12 mt-10 gap-y-10">
           <div className="col-span-12 lg:col-span-7">
-            <StoryCard a={top} size="lead" priority headingLevel="h2" sizes="(min-width: 1024px) 58vw, 100vw" />
+            <StoryOverlay a={top} priority sizes="(min-width: 1024px) 58vw, 100vw" />
           </div>
           <div className="col-span-12 lg:col-span-5">
             {rest.length ? (

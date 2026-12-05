@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { getGames, getSiteSettings } from "@/lib/content";
 import { gameHref } from "@/lib/urls";
+import { Logo } from "./Masthead";
 
 export async function Footer() {
   const [settings, games] = await Promise.all([getSiteSettings(), getGames()]);
   return (
-    <footer data-surface="night" className="mt-auto border-t border-rule">
+    <footer data-surface="night" className="chrome mt-auto">
+      <div className="sunset-bar h-1" aria-hidden="true" />
       <div className="container-site grid-12 gap-y-10 py-14">
         <div className="col-span-12 md:col-span-5">
-          <p className="font-display text-4xl font-bold text-ink">{settings.name}</p>
+          <Logo />
           <p className="mt-3 max-w-sm text-ink-2">{settings.description}</p>
         </div>
         <nav aria-label="Games" className="col-span-6 md:col-span-2">

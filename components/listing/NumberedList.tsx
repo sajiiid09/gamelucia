@@ -8,18 +8,18 @@ export function NumberedList({ title, items, headingId }: { title: string; items
   if (!items.length) return null;
   return (
     <section aria-labelledby={headingId}>
-      <h2 id={headingId} className="border-b-2 border-rule-strong pb-2 text-2xl">
+      <h2 id={headingId} className="section-title text-2xl">
         {title}
       </h2>
-      <ol>
+      <ol className="mt-2">
         {items.map((a, i) => (
-          <li key={a.slug} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 border-b border-rule py-4">
-            <span className="font-display text-3xl leading-none font-medium text-accent-ink" aria-hidden="true">
-              {String(i + 1).padStart(2, "0")}
+          <li key={a.slug} className="group relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 border-b border-rule py-4 last:border-b-0">
+            <span className="sunset-text font-display text-4xl leading-none font-bold" aria-hidden="true">
+              {i + 1}
             </span>
             <div className="min-w-0">
-              <h3 className="font-ui text-[1.0625rem] leading-snug font-semibold tracking-normal">
-                <Link href={articleHref(a)} className="headline-link">
+              <h3 className="text-[0.9875rem] leading-snug font-bold">
+                <Link href={articleHref(a)} className="after:absolute after:inset-0 group-hover:text-accent-ink">
                   {a.title}
                 </Link>
               </h3>

@@ -65,11 +65,11 @@ export function VerificationLedger({ a }: { a: Article }) {
 export function QuickAnswer({ text }: { text?: string }) {
   if (!text) return null;
   return (
-    <section aria-labelledby="quick-answer" className="border-l-4 border-accent bg-paper-2 px-5 py-4">
-      <h2 id="quick-answer" className="font-ui text-sm font-semibold tracking-normal text-ink">
-        Quick answer
+    <section aria-labelledby="quick-answer" className="card border-l-4 border-accent px-5 py-4">
+      <h2 id="quick-answer" className="font-display text-xl font-bold uppercase">
+        <span className="sunset-text">Quick answer</span>
       </h2>
-      <p className="mt-1 font-body text-[length:var(--text-reading)] leading-relaxed text-ink">{text}</p>
+      <p className="mt-1 text-[length:var(--text-reading)] leading-relaxed text-ink">{text}</p>
     </section>
   );
 }
@@ -78,7 +78,7 @@ export function Sources({ a }: { a: Article }) {
   if (!a.sources.length) return null;
   return (
     <section aria-labelledby="sources" className="font-ui">
-      <h2 id="sources" className="border-b-2 border-rule-strong pb-2 text-2xl">
+      <h2 id="sources" className="section-title text-2xl">
         Sources
       </h2>
       <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-ink-2 marker:text-muted">
@@ -98,7 +98,7 @@ export function Changelog({ a }: { a: Article }) {
   if (!a.changelog.length) return null;
   return (
     <section aria-labelledby="changes" className="font-ui">
-      <h2 id="changes" className="border-b-2 border-rule-strong pb-2 text-2xl">
+      <h2 id="changes" className="section-title text-2xl">
         What changed
       </h2>
       <ul className="mt-1">
@@ -120,7 +120,7 @@ export function AuthorBox({ a }: { a: Article }) {
   return (
     <section aria-label="About the author" className="font-ui">
       {a.authors.map((p) => (
-        <div key={p.slug} className="flex gap-4 border-t-2 border-rule-strong pt-5">
+        <div key={p.slug} className="card flex gap-4 p-5">
           {p.image ? (
             <Image src={p.image.src} alt={p.image.alt || p.name} width={64} height={64} className="h-16 w-16 shrink-0 object-cover" />
           ) : null}
@@ -142,12 +142,12 @@ export function AuthorBox({ a }: { a: Article }) {
 export function Related({ a }: { a: Article }) {
   if (!a.related.length) return null;
   return (
-    <section aria-labelledby="related" className="section-gap border-t border-rule">
+    <section aria-labelledby="related" className="section-gap border-t border-rule bg-paper-3/40">
       <div className="container-site">
-        <h2 id="related" className="text-[length:var(--text-section)]">
+        <h2 id="related" className="section-title">
           Related {a.game.shortTitle} guides
         </h2>
-        <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {a.related.map((r) => (
             <StoryCard key={r.slug} a={r} size="sm" showExcerpt={false} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
           ))}

@@ -14,14 +14,14 @@ export async function AdSlot({ slot, surface = "paper", className = "" }: { slot
   if (settings.ads.disabledSlots.includes(slot)) return null;
 
   const cfg = AD_SLOTS[slot];
-  const sticky = slot === "sidebar-sticky";
+  const desktopOnly = cfg.desktopOnly;
   return (
     <aside
       aria-label={cfg.label}
       data-ad-slot-name={slot}
       data-debug={adsDebug ? "" : undefined}
       data-surface={surface === "night" ? "night" : undefined}
-      className={`ad-slot ${sticky ? "hidden lg:block" : ""} ${className}`}
+      className={`ad-slot ${desktopOnly ? "hidden lg:block" : ""} ${className}`}
       style={{ ["--ad-min" as string]: cfg.minHeight, ["--ad-min-lg" as string]: cfg.minHeightDesktop }}
     >
       <p className="mb-1 text-center text-xs text-muted">{cfg.label}</p>

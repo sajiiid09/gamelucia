@@ -3,54 +3,54 @@
 The locked system. Pages share it. Change it on purpose and in this file first; `app/globals.css` is the source of truth for values.
 
 ## System
-- Genre: editorial publication (game guides)
-- Theme: custom. Idea: *every guide is a dated field report; the test record sits under the headline.*
-- Vibe: night-drive editorial, tested, exact, unhurried
-- Axes: light paper / condensed display / rose accent. Night chrome over cool paper.
-- References studied (Inspo / Awwwards): Quanta, Smithsonian, Hypebeast, Eye magazine, plus the three owner references. Taken: rule-led listings, numbered rails, dark chrome with a single warm accent. Not taken: cards, gradients, pills, neon glow.
+- Genre: gaming news and guides portal. Structure follows the big portals (IGN, GameRant, GameSpot): dense listings, a hero with a latest rail, a trending strip, a sidebar and standard ad units.
+- Theme: **Vice City sunset.** GTA VI's pink → orange → violet sky is the only accent family, on a near-black violet chrome.
+- Modes: light and dark. Dark follows the OS until the reader picks a mode with the header toggle. The choice is stored in `localStorage.theme` and applied before first paint by an inline script in `app/layout.tsx`.
 
 ## Surfaces
-- **Night** (`data-surface="night"`): masthead, homepage lead band, game hub header, map header, footer. Deep navy, warm off-white ink.
-- **Paper** (default): everything people read for long. Cool off-white, not cream.
-- One accent: sunset rose. Fills (buttons, quick-answer rule, step numbers on paper use `accent-ink`). Never more than one accent per view.
+- **Chrome** (`.chrome` + `data-surface="night"`): header and footer. Always dark, one step darker than any page surface.
+- **Page** (`--color-paper`): faint violet-white in light mode, deep violet-navy in dark mode.
+- **Card** (`.card`, `--color-paper-2`): white in light mode with a soft shadow; lifted navy in dark mode. Rounded `--radius` (6px).
+- **Sunset bar** (`.sunset-bar`): trending strip, table headers, primary buttons. Dark text on the pink→orange gradient (AA).
 
 ## Tokens (roles)
 ```css
---color-paper / -2 / -3     surfaces, insets, image placeholders
+--color-paper / -2 / -3     page, card, placeholder/hover
 --color-ink / -2            text, secondary text
 --color-muted               dates, captions, counts
---color-rule / -strong      hairlines between items / section heads (2px)
---color-accent              rose fill
---color-accent-ink          rose text on the current surface (AA contrast)
---color-on-accent           text on rose
---color-focus               focus ring (2px, offset 2px, instant)
---font-display  Antonio      headlines, numbers, ledger values
---font-body     Newsreader   long reading, deks, quick answers
---font-ui       Hanken Grotesk  nav, labels, meta, tables, steps
+--color-rule / -strong      hairlines / strong rules
+--color-accent              sunset pink (fills, rules)
+--color-accent-ink          pink text that passes AA on the current mode
+--sun-pink / -orange / -violet, --sunset, --scrim
+--font-display  Antonio          headlines, section titles (often uppercase)
+--font-body/ui  Hanken Grotesk   everything else
 ```
-Night values are separate `--night-*` tokens remapped inside `[data-surface="night"]`. No colour or font literal outside the token block.
-
-## Type
-- Display sizes: `--text-display` (page H1), `--text-display-s` (lead story, section H1s), `--text-section` (H2), `--text-title` (story headlines).
-- Headlines in sentence case. Labels, kickers, nav: UI face, sentence case, never tracked capitals.
-- Reading measure 68ch, line-height 1.68.
-
-## Layout
-- Container 1320px + fluid gutter; 12-column grid (`.grid-12`), gap `--space-lg`. Wider screens grow gutters, not measure.
-- Section rhythm `--section-gap`.
-- Separation by rules, not boxes. Radius ≈ 0. No shadows.
-- Images always in a fixed aspect box (`Picture`) to keep CLS at 0. Lead 2:1, cards 3:2, rows 4:3, hub 4:3.
+Light and dark values live in `--light-*` and `--dark-*`; `[data-theme="dark"]`, the OS media query and `[data-surface="night"]` remap them.
 
 ## Components
-- Listings: `StoryCard` (lead / md / sm), `StoryRow`, `NumberedList` (recency, never "most read" without data), `CategoryIndex` (real counts).
-- Article: `Byline`, `VerificationLedger` (signature), `QuickAnswer`, `Toc` (`<details>` on mobile), `PortableBody` (callout, steps, table, spoiler, image, YouTube facade), `Changelog`, `Sources`, `AuthorBox`, `Related`.
-- Controls: primary = rose fill, dark text, square; secondary = underline link in `accent-ink`.
+- Listings: `StoryOverlay` (headline over image on a scrim, hero and top row), `StoryCard` (image + body card), `StoryRow` (thumb left), `StoryMini` (rail item, thumb right), `NumberedList` (sunset numerals, recency only), `CategoryIndex` (tiles with real counts).
+- Labels: `.chip`, a slanted HUD-style tag in the sunset gradient. Category name only.
+- Section headings: `.section-title`, uppercase display face with a sunset rule running to the edge.
+- Article: chip + type, big display H1, dek, byline between rules, 16:9 hero, Quick answer card, "In this guide" (`<details>`, open), body with H2s flagged by a pink side bar, steps as a numbered card, tables with a sunset header row, sources, author card, related cards. Right sidebar: medium rectangle, "More GTA 6" rail, half-page ad (sticky).
+
+## Ads (portal standard units, all reserved to keep CLS at 0)
+| Slot | Where | Size reserved |
+| --- | --- | --- |
+| `header` | above the header, every page | 320x100 mobile / 728x90 desktop |
+| `sidebar-top` | top of sidebar (home, article) | 300x250, desktop only |
+| `sidebar-sticky` | sticky in sidebar | 300x600, desktop only |
+| `in-article-1/2/3` | at section breaks only (before an H2, never between a heading and its text) | 336x280 |
+| `in-feed` | between home shelves | 300x250 |
+| `footer` | above the footer | 320x250 mobile / 728x90 desktop |
+
+Off by default. `NEXT_PUBLIC_ADS_DEBUG=true` shows the reserved boxes. Never mock creatives.
 
 ## Motion
-- Still. Only a headline underline on hover (background-size), 200ms. Everything ends at once under reduced motion.
+- Card images zoom 4% on hover (500ms), headline turns accent. Nothing else moves. Reduced motion ends transitions at once.
 
-## Ads
-- Reserved boxes only (`components/ads/config.ts`), off by default, never between the quick answer and the first section, never mock creatives.
+## Imagery
+- Official Rockstar material only: stills cut from the official trailers (`public/media/gta6`) and press key art, credited with a source link on every use (`lib/content/seed/media.ts`).
+- Always inside a fixed aspect box (`Picture`). Hero 16:9; overlays 16:9, 4:3 or 21:9.
 
-## Rules carried from Hallmark
-Tokens only; `overflow-x: clip`; `minmax(0,1fr)` tracks; focus-visible everywhere; no invented metrics; no middle-dot meta strings; content visible without JavaScript. Run `node ~/.claude/skills/hallmark/scripts/sloplint.mjs app components --genre editorial` before shipping visual changes.
+## Rules
+Tokens only; `overflow-x: clip`; `minmax(0,1fr)` tracks; focus-visible everywhere; no invented metrics ("New guides" is recency, not popularity); content and navigation work without JavaScript (the theme toggle is the only enhancement in the chrome).

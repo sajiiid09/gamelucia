@@ -37,7 +37,7 @@ function components(ids: ReturnType<typeof headingIds>): PortableTextComponents 
       imageWithAlt: ({ value }: { value: Img }) =>
         value?.src ? (
           <figure className="my-8">
-            <Image src={value.src} alt={value.alt} width={value.width} height={value.height} sizes="(min-width: 1024px) 720px, 100vw" className="h-auto w-full" />
+            <Image src={value.src} alt={value.alt} width={value.width} height={value.height} sizes="(min-width: 1024px) 760px, 100vw" className="h-auto w-full rounded-[var(--radius)]" />
             {value.caption || value.credit ? (
               <figcaption className="mt-2 font-ui text-sm text-muted">
                 {value.caption}
@@ -49,18 +49,18 @@ function components(ids: ReturnType<typeof headingIds>): PortableTextComponents 
         ) : null,
       youtube: ({ value }: { value: YouTubeVideo }) => (value?.videoId ? <YouTubeFacade video={value} /> : null),
       callout: ({ value }: { value: { tone?: string; title?: string; text: string } }) => (
-        <aside className="my-8 border-l-4 border-accent bg-paper-2 px-5 py-4 font-ui" role="note">
-          <p className="text-sm font-semibold text-ink">{value.title || (value.tone === "warning" ? "Warning" : value.tone === "note" ? "Note" : "Tip")}</p>
+        <aside className="card my-8 border-l-4 border-accent px-5 py-4 font-ui" role="note">
+          <p className="text-sm font-bold text-accent-ink uppercase">{value.title || (value.tone === "warning" ? "Warning" : value.tone === "note" ? "Note" : "Tip")}</p>
           <p className="mt-1 text-[1rem] leading-relaxed text-ink-2">{value.text}</p>
         </aside>
       ),
       steps: ({ value }: { value: { title?: string; items?: Step[] } }) => (
         <section className="my-8 font-ui">
           {value.title ? <p className="mb-3 text-sm font-semibold text-ink">{value.title}</p> : null}
-          <ol className="m-0 list-none border-t border-rule p-0">
+          <ol className="card m-0 list-none p-0">
             {(value.items ?? []).map((s, i) => (
-              <li key={s._key} className="m-0 grid grid-cols-[2.25rem_minmax(0,1fr)] gap-3 border-b border-rule py-4">
-                <span className="font-display text-2xl leading-none text-accent-ink" aria-hidden="true">
+              <li key={s._key} className="m-0 grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 border-b border-rule px-4 py-4 last:border-b-0">
+                <span className="sunset-text font-display text-3xl leading-none font-bold" aria-hidden="true">
                   {i + 1}
                 </span>
                 <div>
@@ -74,12 +74,12 @@ function components(ids: ReturnType<typeof headingIds>): PortableTextComponents 
       ),
       dataTable: ({ value }: { value: { caption: string; columns?: string[]; rows?: Row[] } }) => (
         <div className="my-8 overflow-x-auto font-ui">
-          <table className="w-full border-collapse text-left text-[0.9375rem]">
+          <table className="card w-full border-collapse text-left text-[0.9375rem]">
             <caption className="mb-2 text-left text-sm text-muted">{value.caption}</caption>
             <thead>
-              <tr className="border-b-2 border-rule-strong">
+              <tr className="sunset-bar">
                 {(value.columns ?? []).map((c) => (
-                  <th key={c} scope="col" className="py-2 pr-4 font-semibold text-ink">
+                  <th key={c} scope="col" className="px-3 py-2.5 font-bold">
                     {c}
                   </th>
                 ))}
@@ -89,7 +89,7 @@ function components(ids: ReturnType<typeof headingIds>): PortableTextComponents 
               {(value.rows ?? []).map((r) => (
                 <tr key={r._key} className="border-b border-rule">
                   {(r.cells ?? []).map((cell, i) => (
-                    <td key={`${r._key}-${i}`} className="py-2 pr-4 align-top text-ink-2">
+                    <td key={`${r._key}-${i}`} className={`px-3 py-2.5 align-top ${i === 0 ? "font-semibold text-ink" : "text-ink-2"}`}>
                       {cell}
                     </td>
                   ))}

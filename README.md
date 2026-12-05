@@ -17,7 +17,9 @@ cp .env.example .env.local   # fill in what you have
 npm run dev                  # http://localhost:3000
 ```
 
-With no Sanity project configured, `npm run dev` shows **labelled sample content** (a pink banner says so) so every layout can be reviewed. Sample pages are `noindex` and make no gameplay claims.
+With no Sanity project configured, `npm run dev` serves the **launch articles from the repo** (`lib/content/seed`), with a pink banner and `noindex`. To preview them while `.env.local` points at Sanity, run `NEXT_PUBLIC_SANITY_PROJECT_ID= npm run dev`.
+
+Light and dark mode: follows the OS until the reader uses the header toggle (stored in `localStorage.theme`).
 
 | Command | What it does |
 | --- | --- |
@@ -27,6 +29,7 @@ With no Sanity project configured, `npm run dev` shows **labelled sample content
 | `npm run lint` | ESLint |
 | `npm test` | Vitest unit tests |
 | `npm run sanity:typegen` | Optional: generate Sanity types from the schema |
+| `npx sanity exec scripts/seed-sanity.ts --with-user-token` | Publish the launch content (game, categories, author, 7 articles, images) to Sanity. Add `-- --dry-run` to preview. Needs `npx sanity login` once. |
 
 ## Environment variables
 
@@ -44,7 +47,7 @@ With no Sanity project configured, `npm run dev` shows **labelled sample content
 | `BING_SITE_VERIFICATION` | no | Bing Webmaster `msvalidate.01` value. |
 | `NEXT_PUBLIC_ADS_ENABLED` | no | `true` turns ads on. Default off. |
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | with ads | `ca-pub-…` |
-| `NEXT_PUBLIC_AD_UNIT_HEADER`, `_IN_ARTICLE`, `_SIDEBAR`, `_FOOTER` | with ads | AdSense ad-slot ids per placement. |
+| `NEXT_PUBLIC_AD_UNIT_HEADER`, `_IN_ARTICLE`, `_SIDEBAR`, `_FOOTER` | with ads | AdSense ad-slot ids. `_IN_ARTICLE` also serves `in-feed`; `_SIDEBAR` serves `sidebar-top` and `sidebar-sticky`. |
 | `ADSENSE_PUBLISHER_ID` | with ads | `pub-…`, serves `/ads.txt`. |
 | `NEXT_PUBLIC_ADS_DEBUG` | no | `true` shows the reserved ad boxes (outlined, empty) for layout checks. |
 
@@ -92,7 +95,7 @@ Every content query is cached with the tag `sanity` (plus its document type). A 
 1. Apply for AdSense with real content live. Until approval, leave `NEXT_PUBLIC_ADS_ENABLED=false`.
 2. After approval set `NEXT_PUBLIC_ADSENSE_CLIENT`, the unit ids and `ADSENSE_PUBLISHER_ID` (serves `/ads.txt`), then `NEXT_PUBLIC_ADS_ENABLED=true`.
 3. **Consent**: EEA/UK/Swiss traffic needs a Google-certified CMP. `components/ads/AdsScript.tsx` sets Consent Mode defaults; the CMP must call `gtag('consent','update',…)`.
-4. Placements: header, two in-article (after body blocks 4 and 8, only on long guides), sticky sidebar (desktop), footer. Each reserves its height to avoid layout shift. Turn individual slots off in Site settings.
+4. Placements (see DESIGN.md): header leaderboard, sidebar 300x250 + sticky 300x600 (desktop), up to three in-article units placed only at section breaks, an in-feed unit on the homepage, and a footer unit. Each reserves its height to avoid layout shift. Turn individual slots off in Site settings.
 
 ## Architecture
 
@@ -117,9 +120,12 @@ sanity/                schemas + studio structure
 - **Mission tracker / vehicle database**: add `mission` or `vehicle` document types referencing `game`, link them from articles and markers, and add routes beside `map`. Keep the checklist state in localStorage until accounts are needed.
 - **New topic types**: `game.kind` supports `film` and `show`; add a `/movies` or `/tv` route group that reuses the same components.
 
+## Launch content
+`lib/content/seed/` holds the first seven articles (three vehicle guides, a secret quest, a hidden-mechanics guide, a GTA 6 vs GTA 5 comparison and a PC news explainer). Each cites its sources; claims come from those sources, and the rare-cars list keeps only cars that two or more guides place in the same spot. Images are stills from Rockstar's official trailers plus press key art (© Rockstar Games), used at the owner's discretion with credit and source links.
+
 ## Known limitations
-- No Sanity project is connected yet, so the live CMS round-trip (Studio → publish → webhook → page) is untested end to end. Schemas validate (`npx sanity schema validate`), the webhook signature check is tested, and the site was built and served with and without sample content.
-- Sample content uses official GTA VI press art (© Rockstar Games) at the owner's discretion, only in dev/preview fixture mode. Real articles should use your own captures and the image credit fields.
+- The launch articles are sourced from gameplay videos and published guides, not yet re-tested on our own save, so the verification ledger is empty on purpose. Fill it in the Studio after testing.
+- The Studio → publish → webhook → page round-trip has not been run end to end yet; run the seed script, then confirm a page refreshes after an edit.
 - The logo is a temporary wordmark/icon. The social fallback image is generic.
 - Category pages list up to 60 guides; add pagination when a category grows past that.
 - Search uses Sanity's text matching (`match` + `score`); it is server-rendered and noindexed. Swap in a dedicated search service if needed later.

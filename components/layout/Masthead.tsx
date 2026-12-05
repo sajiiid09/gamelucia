@@ -1,13 +1,23 @@
 import Link from "next/link";
-import { getGame, getGames } from "@/lib/content";
-import { categoryHref, gameHref, mapHref } from "@/lib/urls";
+import { getArticles, getGame, getGames } from "@/lib/content";
+import { articleHref, categoryHref, gameHref, mapHref } from "@/lib/urls";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { ThemeToggle } from "./ThemeToggle";
+
+function SearchIcon() {
+  return (
+    <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+  );
+}
 
 function SearchForm({ id }: { id: string }) {
   return (
-    <form action="/search" method="get" role="search" className="flex items-stretch">
+    <form action="/search" method="get" role="search" className="relative flex items-center">
       <label htmlFor={id} className="sr-only">
-        Search guides
+        Search GameLucia
       </label>
       <input
         id={id}
@@ -15,84 +25,120 @@ function SearchForm({ id }: { id: string }) {
         type="search"
         placeholder="Search guides"
         autoComplete="off"
-        className="w-full min-w-0 border border-rule bg-paper-2 px-3 py-2 text-sm text-ink placeholder:text-muted md:w-52"
+        className="h-10 w-full min-w-0 rounded-full border border-rule bg-paper-2 pr-10 pl-4 text-sm text-ink placeholder:text-muted lg:w-56"
       />
-      <button type="submit" className="border border-l-0 border-rule bg-paper-3 px-3 text-sm font-medium text-ink hover:bg-accent hover:text-on-accent">
-        Search
+      <button type="submit" aria-label="Search" className="absolute right-1 grid size-8 place-items-center rounded-full text-ink-2 hover:bg-accent hover:text-on-accent">
+        <SearchIcon />
       </button>
     </form>
   );
 }
 
+export function Logo() {
+  return (
+    <Link href="/" aria-label="GameLucia home" className="font-display text-[1.75rem] leading-none font-bold tracking-tight uppercase">
+      <span className="text-ink">Game</span>
+      <span className="sunset-text">Lucia</span>
+    </Link>
+  );
+}
+
 export async function Masthead() {
-  const games = await getGames();
+  const [games, trending] = await Promise.all([getGames(), getArticles({ limit: 5 })]);
   const primary = games[0] ? await getGame(games[0].slug) : null;
   const sections = primary
     ? [
-        ...primary.categories.map((c) => ({ label: c.title, href: categoryHref(c) })),
+        ...primary.categories.filter((c) => c.count > 0).map((c) => ({ label: c.title, href: categoryHref(c) })),
         ...(primary.hasMap ? [{ label: "Map", href: mapHref(primary) }] : []),
       ]
     : [];
 
   return (
-    <header data-surface="night" className="border-b border-rule">
-      <div className="container-site flex items-center justify-between gap-6 py-4">
-        <Link href="/" className="font-display text-[1.75rem] leading-none font-bold tracking-tight text-ink" aria-label="GameLucia home">
-          GameLucia
-        </Link>
+    <>
+      <AdSlot slot="header" className="container-site" />
+      <header data-surface="night" className="chrome sticky top-0 z-40 border-b border-rule">
+        <div className="container-site flex h-16 items-center gap-6">
+          <Logo />
 
-        <div className="hidden md:block">
-          <SearchForm id="search-desktop" />
-        </div>
-
-        <details className="group relative md:hidden">
-          <summary className="border border-rule px-3 py-2 text-sm font-medium text-ink">
-            <span className="group-open:hidden">Menu</span>
-            <span className="hidden group-open:inline">Close</span>
-          </summary>
-          <div className="absolute top-full right-0 z-50 mt-2 w-[min(88vw,360px)] border border-rule bg-paper-2 p-4 shadow-none">
-            <SearchForm id="search-mobile" />
-            <nav aria-label="Sections" className="mt-4">
-              <ul className="divide-y divide-rule">
-                {games.map((g) => (
-                  <li key={g.slug}>
-                    <Link href={gameHref(g)} className="block py-3 font-display text-xl text-ink">
-                      {g.shortTitle} hub
-                    </Link>
-                  </li>
-                ))}
+          {primary ? (
+            <nav aria-label="Primary" className="hidden min-w-0 flex-1 lg:block">
+              <ul className="flex items-center gap-x-1 overflow-x-auto text-[0.9375rem] font-semibold whitespace-nowrap">
+                <li>
+                  <Link href={gameHref(primary)} className="rounded-full px-3 py-2 text-ink hover:bg-paper-3">
+                    {primary.shortTitle}
+                  </Link>
+                </li>
                 {sections.map((s) => (
                   <li key={s.href}>
-                    <Link href={s.href} className="block py-3 text-ink-2 hover:text-ink">
+                    <Link href={s.href} className="rounded-full px-3 py-2 text-ink-2 hover:bg-paper-3 hover:text-ink">
                       {s.label}
                     </Link>
                   </li>
                 ))}
               </ul>
             </nav>
-          </div>
-        </details>
-      </div>
+          ) : (
+            <div className="flex-1" />
+          )}
 
-      {primary ? (
-        <nav aria-label="Primary" className="hidden border-t border-rule md:block">
-          <ul className="container-site flex items-center gap-x-7 overflow-x-auto py-3 text-sm whitespace-nowrap">
-            <li>
-              <Link href={gameHref(primary)} className="font-semibold text-ink hover:text-accent-ink">
-                {primary.shortTitle}
-              </Link>
-            </li>
-            {sections.map((s) => (
-              <li key={s.href}>
-                <Link href={s.href} className="text-ink-2 hover:text-ink">
-                  {s.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      ) : null}
-      <AdSlot slot="header" surface="night" />
-    </header>
+          <div className="ml-auto flex items-center gap-2">
+            <div className="hidden md:block">
+              <SearchForm id="search-desktop" />
+            </div>
+            <ThemeToggle />
+            <details className="group relative lg:hidden">
+              <summary aria-label="Menu" className="grid size-10 place-items-center rounded-full text-ink hover:bg-paper-3">
+                <svg className="size-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+                <svg className="hidden size-5 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+              </summary>
+              <div className="absolute top-full right-0 z-50 mt-3 w-[min(90vw,360px)] rounded-[var(--radius)] border border-rule bg-paper-2 p-4">
+                <div className="md:hidden">
+                  <SearchForm id="search-mobile" />
+                </div>
+                <nav aria-label="Sections" className="mt-3 md:mt-0">
+                  <ul className="divide-y divide-rule">
+                    {games.map((g) => (
+                      <li key={g.slug}>
+                        <Link href={gameHref(g)} className="block py-3 font-display text-xl font-bold text-ink uppercase">
+                          {g.shortTitle} hub
+                        </Link>
+                      </li>
+                    ))}
+                    {sections.map((s) => (
+                      <li key={s.href}>
+                        <Link href={s.href} className="block py-3 font-semibold text-ink-2 hover:text-ink">
+                          {s.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        {trending.length ? (
+          <div className="sunset-bar">
+            <div className="container-site flex h-9 items-center gap-4 overflow-hidden text-[0.8125rem] font-semibold">
+              <span className="shrink-0 font-display text-base font-bold uppercase">Trending</span>
+              <ul className="flex min-w-0 items-center gap-x-5 overflow-x-auto whitespace-nowrap [scrollbar-width:none]">
+                {trending.map((a) => (
+                  <li key={a.slug} className="shrink-0">
+                    <Link href={articleHref(a)} className="hover:underline">
+                      {a.title.split(":")[0]}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ) : null}
+      </header>
+    </>
   );
 }

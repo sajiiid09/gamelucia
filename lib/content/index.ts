@@ -33,8 +33,8 @@ export * from "./types";
 
 const DEFAULT_SETTINGS: SiteSettings = {
   name: "GameLucia",
-  tagline: "Game guides, tested and dated",
-  description: "Walkthroughs, mission help and maps for the games people are playing now, starting with Grand Theft Auto VI.",
+  tagline: "GTA 6 guides, secrets and car locations",
+  description: "Rare car locations, secret quests, hidden mechanics and comparisons for Grand Theft Auto VI, with the source behind every step.",
   emails: {},
   social: [],
   ads: { disabledSlots: [] },

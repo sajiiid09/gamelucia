@@ -1,6 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 
-export const AD_SLOTS = ["header", "in-article-1", "in-article-2", "sidebar-sticky", "footer"] as const;
+export const AD_SLOTS = ["header", "in-article-1", "in-article-2", "in-article-3", "in-feed", "sidebar-top", "sidebar-sticky", "footer"] as const;
 
 export const siteSettings = defineType({
   name: "siteSettings",

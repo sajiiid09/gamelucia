@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { CategoryIndex } from "@/components/listing/CategoryIndex";
 import { NumberedList } from "@/components/listing/NumberedList";
-import { StoryCard } from "@/components/listing/StoryCard";
+import { StoryCard, StoryOverlay } from "@/components/listing/StoryCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Picture, Credit } from "@/components/ui/Picture";
 import { getArticles, getFeatured, getGame, getGames } from "@/lib/content";
@@ -54,10 +54,10 @@ export default async function GameHubPage({ params }: PageProps<"/games/[game]">
           <Breadcrumbs items={[{ name: "Games", path: "/games" }, { name: game.shortTitle, path: gameHref(game) }]} />
           <div className="grid-12 mt-6 items-end gap-y-8">
             <div className="col-span-12 lg:col-span-7">
-              <h1 id="hub-title" className="text-[length:var(--text-display)]">
+              <h1 id="hub-title" className="text-[length:var(--text-display)] uppercase">
                 {game.title}
               </h1>
-              <p className="mt-4 max-w-[54ch] font-body text-xl text-ink-2">{game.description}</p>
+              <p className="mt-4 max-w-[54ch] text-xl text-ink-2">{game.description}</p>
               {facts.length ? (
                 <dl className="mt-8 grid grid-cols-1 gap-y-3 border-t border-rule pt-4 sm:grid-cols-3">
                   {facts.map(([k, v]) => (
@@ -71,7 +71,7 @@ export default async function GameHubPage({ params }: PageProps<"/games/[game]">
             </div>
             {game.heroImage ? (
               <figure className="col-span-12 lg:col-span-5">
-                <Picture img={game.heroImage} ratio="4/3" priority sizes="(min-width: 1024px) 40vw, 100vw" />
+                <Picture img={game.heroImage} ratio="4/3" priority className="rounded-[var(--radius)]" sizes="(min-width: 1024px) 40vw, 100vw" />
                 <Credit img={game.heroImage} />
               </figure>
             ) : null}
@@ -87,9 +87,9 @@ export default async function GameHubPage({ params }: PageProps<"/games/[game]">
         <section aria-label="Guides" className="container-site pb-[var(--section-gap)]">
           <div className="grid-12 gap-y-12">
             <div className="col-span-12 lg:col-span-8">
-              <StoryCard a={lead} size="lead" headingLevel="h2" sizes="(min-width: 1024px) 66vw, 100vw" />
+              <StoryOverlay a={lead} sizes="(min-width: 1024px) 66vw, 100vw" />
               {startHere.length ? (
-                <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
+                <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                   {startHere.map((a) => (
                     <StoryCard key={a.slug} a={a} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
                   ))}
@@ -97,7 +97,9 @@ export default async function GameHubPage({ params }: PageProps<"/games/[game]">
               ) : null}
             </div>
             <div className="col-span-12 lg:col-span-4">
-              <NumberedList title={`Latest ${game.shortTitle} guides`} items={latestList} headingId="hub-latest" />
+              <div className="card px-5 py-4 lg:sticky lg:top-28">
+                <NumberedList title={`Latest ${game.shortTitle}`} items={latestList} headingId="hub-latest" />
+              </div>
             </div>
           </div>
         </section>
@@ -109,12 +111,12 @@ export default async function GameHubPage({ params }: PageProps<"/games/[game]">
         <section data-surface="night" aria-labelledby="hub-map" className="border-t border-rule">
           <div className="container-site flex flex-wrap items-end justify-between gap-6 py-12">
             <div>
-              <h2 id="hub-map" className="text-[length:var(--text-display-s)]">
+              <h2 id="hub-map" className="text-[length:var(--text-display-s)] uppercase">
                 {game.shortTitle} map
               </h2>
               <p className="mt-2 max-w-xl text-ink-2">Verified locations from our guides, grouped by type and region.</p>
             </div>
-            <Link href={mapHref(game)} className="bg-accent px-5 py-3 font-semibold text-on-accent hover:bg-ink hover:text-paper">
+            <Link href={mapHref(game)} className="sunset-bar rounded-full px-6 py-3 font-bold">
               Open the map
             </Link>
           </div>

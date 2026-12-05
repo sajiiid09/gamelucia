@@ -7,7 +7,8 @@ import { Toc } from "@/components/article/Toc";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Credit, Picture } from "@/components/ui/Picture";
-import { getArticle, getArticleParams } from "@/lib/content";
+import { getArticle, getArticleParams, getArticles } from "@/lib/content";
+import { StoryMini } from "@/components/listing/StoryCard";
 import { contentTypeLabel } from "@/lib/format";
 import { PLACEHOLDER, orPlaceholder } from "@/lib/params";
 import { articleLd, videoLd } from "@/lib/seo/jsonld";
@@ -43,8 +44,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-/** Top-level block indexes after which in-article ad slots may appear. */
-const AD_AFTER = [3, 7];
+/** Top-level block indexes after which in-article ad slots may appear (never before the first section). */
+const AD_AFTER = [3, 9, 16];
+const IN_ARTICLE = ["in-article-1", "in-article-2", "in-article-3"] as const;
+
+/** Ads go only at section breaks: after the block that precedes an H2, at or past each target index. */
+function adPositions(body: { _type: string; style?: unknown }[]): number[] {
+  const isH2 = (i: number) => body[i]?._type === "block" && body[i]?.style === "h2";
+  const out: number[] = [];
+  for (const target of AD_AFTER) {
+    const from = Math.max(target, (out.at(-1) ?? -1) + 3);
+    for (let i = from; i < body.length - 3; i++) {
+      if (isH2(i + 1)) {
+        out.push(i);
+        break;
+      }
+    }
+  }
+  return out.slice(0, IN_ARTICLE.length);
+}
 
 export default async function ArticlePage({ params }: Props) {
   const { game, category, slug } = await params;
@@ -52,69 +70,75 @@ export default async function ArticlePage({ params }: Props) {
   const a = await getArticle(game, category, slug);
   if (!a) notFound();
 
+  const more = (await getArticles({ game, limit: 7 })).filter((x) => x.slug !== a.slug).slice(0, 5);
   const toc = extractToc(a.body);
   const videos = extractVideos(a.body);
-  const slots = Object.fromEntries(
-    AD_AFTER.filter((i) => a.body.length > i + 2).map((i, n) => [i, <AdSlot key={i} slot={n === 0 ? "in-article-1" : "in-article-2"} />]),
-  );
+  const slots = Object.fromEntries(adPositions(a.body).map((i, n) => [i, <AdSlot key={i} slot={IN_ARTICLE[n]} />]));
 
   return (
     <>
-      <article className="pt-6">
-        <div className="container-site">
-          <Breadcrumbs
-            items={[
-              { name: a.game.shortTitle, path: gameHref(a.game) },
-              { name: a.category.title, path: categoryHref(a.category) },
-              { name: a.title, path: articleHref(a) },
-            ]}
-          />
+      <article className="container-site pt-5 pb-[var(--section-gap)]">
+        <Breadcrumbs
+          items={[
+            { name: a.game.shortTitle, path: gameHref(a.game) },
+            { name: a.category.title, path: categoryHref(a.category) },
+            { name: a.title, path: articleHref(a) },
+          ]}
+        />
 
-          <header className="mt-8 max-w-[58rem]">
-            <p className="font-ui text-sm font-semibold text-accent-ink">
-              {contentTypeLabel(a.contentType)} in {a.category.title}
-            </p>
-            <h1 className="mt-2 text-[length:var(--text-display)]">{a.title}</h1>
-            {a.excerpt ? <p className="mt-4 max-w-[60ch] font-body text-xl leading-snug text-ink-2 md:text-2xl">{a.excerpt}</p> : null}
-            <div className="mt-6">
-              <Byline a={a} />
-            </div>
-          </header>
-
-          <div className="mt-6 max-w-[58rem]">
-            <VerificationLedger a={a} />
-          </div>
-
-          {a.mainImage ? (
-            <figure className="mt-8 max-w-[72rem]">
-              <Picture img={a.mainImage} priority ratio="16/9" sizes="(min-width: 1280px) 1152px, 100vw" />
-              <Credit img={a.mainImage} />
-            </figure>
-          ) : null}
-
-          <div className="grid-12 mt-10 gap-y-8 pb-[var(--section-gap)]">
-            <aside className="col-span-12 lg:col-span-3 lg:row-span-2">
-              <div className="lg:sticky lg:top-6">
-                <Toc items={toc} />
-                <div className="mt-8">
-                  <AdSlot slot="sidebar-sticky" />
-                </div>
+        <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
+          <div className="min-w-0">
+            <header className="max-w-[52rem]">
+              <p className="flex flex-wrap items-center gap-3">
+                <span className="chip">{a.category.title}</span>
+                <span className="text-sm font-semibold text-muted">{contentTypeLabel(a.contentType)}</span>
+              </p>
+              <h1 className="mt-3 font-display text-[length:var(--text-display)] leading-[1.02] font-bold">{a.title}</h1>
+              {a.excerpt ? <p className="mt-4 text-xl leading-snug text-ink-2">{a.excerpt}</p> : null}
+              <div className="mt-5 border-y border-rule py-3">
+                <Byline a={a} />
               </div>
-            </aside>
+            </header>
 
-            <div className="col-span-12 max-w-[var(--measure)] lg:col-span-8 lg:col-start-4 xl:col-start-5">
+            {a.mainImage ? (
+              <figure className="mt-6">
+                <Picture img={a.mainImage} priority ratio="16/9" className="rounded-[var(--radius)]" sizes="(min-width: 1280px) 900px, 100vw" />
+                <Credit img={a.mainImage} />
+              </figure>
+            ) : null}
+
+            <div className="mt-8 max-w-[var(--measure)] space-y-8">
+              <VerificationLedger a={a} />
               <QuickAnswer text={a.quickAnswer} />
-              <div className={a.quickAnswer ? "mt-8" : ""}>
-                <PortableBody value={a.body} slots={slots} />
-              </div>
+              <Toc items={toc} />
+            </div>
 
-              <div className="mt-16 space-y-12">
+            <div className="mt-8 max-w-[var(--measure)]">
+              <PortableBody value={a.body} slots={slots} />
+              <div className="mt-14 space-y-12">
                 <Changelog a={a} />
                 <Sources a={a} />
                 <AuthorBox a={a} />
               </div>
             </div>
           </div>
+
+          <aside aria-label="Sidebar" className="hidden lg:block">
+            <div className="sticky top-28 space-y-8">
+              <AdSlot slot="sidebar-top" />
+              {more.length ? (
+                <div className="card px-5 py-4">
+                  <h2 className="section-title text-2xl">More {a.game.shortTitle}</h2>
+                  <div className="divide-y divide-rule">
+                    {more.map((m) => (
+                      <StoryMini key={m.slug} a={m} />
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+              <AdSlot slot="sidebar-sticky" />
+            </div>
+          </aside>
         </div>
       </article>
 
