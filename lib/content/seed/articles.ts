@@ -6,6 +6,15 @@
 import type { Body, ContentType, Img, Source } from "../types";
 import { createBuilder, flat } from "./blocks";
 import { MEDIA } from "./media";
+import { luciaBond, luciaMissions, mandy } from "./articles-romance";
+import {
+  bikeGlide,
+  luciaBreakup,
+  mindseyeComparison,
+  rdr2Comparison,
+  spendingProblem,
+  update01003News,
+} from "./articles-december";
 
 export type SeedArticle = {
   slug: string;
@@ -502,4 +511,21 @@ const satan: SeedArticle = {
   tags: ["circles of hell", "satan", "easter egg", "port gellhorn", "secret quest"],
 };
 
-export const SEED_ARTICLES: SeedArticle[] = [rare, growler, tank, physics, mechanics, pcNews, satan];
+export const SEED_ARTICLES: SeedArticle[] = [
+  spendingProblem,
+  luciaBreakup,
+  bikeGlide,
+  update01003News,
+  rdr2Comparison,
+  mindseyeComparison,
+  luciaMissions,
+  luciaBond,
+  mandy,
+  rare,
+  growler,
+  tank,
+  physics,
+  mechanics,
+  pcNews,
+  satan,
+];
