@@ -20,6 +20,12 @@
 # production
 /build
 
+# Local editorial copies. Publish articles and their images through Sanity.
+/lib/content/seed/
+/scripts/seed-sanity.ts
+/public/media/gta6/*
+!/public/media/gta6/key-art-jason-lucia.jpg
+
 # misc
 .DS_Store
 *.pem
