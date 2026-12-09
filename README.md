@@ -17,7 +17,7 @@ cp .env.example .env.local   # fill in what you have
 npm run dev                  # http://localhost:3000
 ```
 
-With no Sanity project configured, `npm run dev` serves the **launch articles from the repo** (`lib/content/seed`), with a pink banner and `noindex`. To preview them while `.env.local` points at Sanity, run `NEXT_PUBLIC_SANITY_PROJECT_ID= npm run dev`.
+With no Sanity project configured, `npm run dev` serves a **synthetic article fixture** with a pink banner and `noindex`. To see this fixture while `.env.local` points at Sanity, run `NEXT_PUBLIC_SANITY_PROJECT_ID= npm run dev`.
 
 Light and dark mode: follows the OS until the reader uses the header toggle (stored in `localStorage.theme`).
 
@@ -29,7 +29,6 @@ Light and dark mode: follows the OS until the reader uses the header toggle (sto
 | `npm run lint` | ESLint |
 | `npm test` | Vitest unit tests |
 | `npm run sanity:typegen` | Optional: generate Sanity types from the schema |
-| `npx sanity exec scripts/seed-sanity.ts --with-user-token` | Publish the launch content (game, categories, author, 7 articles, images) to Sanity. Add `-- --dry-run` to preview. Needs `npx sanity login` once. |
 
 ## Environment variables
 
@@ -120,12 +119,12 @@ sanity/                schemas + studio structure
 - **Mission tracker / vehicle database**: add `mission` or `vehicle` document types referencing `game`, link them from articles and markers, and add routes beside `map`. Keep the checklist state in localStorage until accounts are needed.
 - **New topic types**: `game.kind` supports `film` and `show`; add a `/movies` or `/tv` route group that reuses the same components.
 
-## Launch content
-`lib/content/seed/` holds the first seven articles (three vehicle guides, a secret quest, a hidden-mechanics guide, a GTA 6 vs GTA 5 comparison and a PC news explainer). Each cites its sources; claims come from those sources, and the rare-cars list keeps only cars that two or more guides place in the same spot. Images are stills from Rockstar's official trailers plus press key art (© Rockstar Games), used at the owner's discretion with credit and source links.
+## Editorial content
+
+Publish articles and upload their images in Sanity Studio. Sanity is the source of truth for live content. Git ignores local editorial copies under `lib/content/seed/`, the old import script, and article assets under `public/media/gta6/`. The repository includes a synthetic article and shared game artwork for local layout checks.
 
 ## Known limitations
 - The launch articles are sourced from gameplay videos and published guides, not yet re-tested on our own save, so the verification ledger is empty on purpose. Fill it in the Studio after testing.
-- The Studio → publish → webhook → page round-trip has not been run end to end yet; run the seed script, then confirm a page refreshes after an edit.
 - The logo is a temporary wordmark/icon. The social fallback image is generic.
 - Category pages list up to 60 guides; add pagination when a category grows past that.
 - Search uses Sanity's text matching (`match` + `score`); it is server-rendered and noindexed. Swap in a dedicated search service if needed later.

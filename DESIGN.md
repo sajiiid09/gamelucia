@@ -49,7 +49,7 @@ Off by default. `NEXT_PUBLIC_ADS_DEBUG=true` shows the reserved boxes. Never moc
 - Card images zoom 4% on hover (500ms), headline turns accent. Nothing else moves. Reduced motion ends transitions at once.
 
 ## Imagery
-- Official Rockstar material only: stills cut from the official trailers (`public/media/gta6`) and press key art, credited with a source link on every use (`lib/content/seed/media.ts`).
+- Use credited Rockstar imagery with a source link. Store article images in Sanity and keep shared application artwork in `public/`.
 - Always inside a fixed aspect box (`Picture`). Hero 16:9; overlays 16:9, 4:3 or 21:9.
 
 ## Rules
