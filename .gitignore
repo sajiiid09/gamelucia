@@ -49,3 +49,7 @@ next-env.d.ts
 
 # hallmark
 .hallmark/cache/
+
+# short-link exports (scripts/short-links-export.ts)
+/short-links.json
+/short-links.csv

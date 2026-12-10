@@ -157,3 +157,9 @@ export const sitemapQuery = defineQuery(`{
   "authors": *[_type == "author" && defined(slug.current)]{ "path": "/authors/" + slug.current, "lastModified": _updatedAt },
   "pages": *[_type == "page" && defined(slug.current) && seo.noindex != true]{ "path": "/" + slug.current, "lastModified": _updatedAt }
 }`);
+
+/** Short-link lookup: only published articles resolve, so drafts and deletions 404. */
+export const shortLinkTargetQuery = defineQuery(`*[_type == "article" && shortId == $id && ${PUBLISHED} && defined(game->slug.current) && defined(category->slug.current)][0]{
+  "slug": slug.current,
+  "path": "/games/" + game->slug.current + "/" + category->slug.current + "/" + slug.current
+}`);
