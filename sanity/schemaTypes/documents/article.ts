@@ -1,4 +1,6 @@
-import { defineArrayMember, defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType, getPublishedId } from "sanity";
+import { generateShortId, SHORT_ID_RE } from "../../../lib/short-links";
+import { ShortLinkInput } from "../../components/ShortLinkInput";
 
 export const CONTENT_TYPES = [
   { title: "Guide", value: "guide" },
@@ -88,6 +90,24 @@ export const article = defineType({
       validation: (r) => r.max(6),
     }),
     defineField({ name: "seo", type: "seo", group: "seo" }),
+    defineField({
+      name: "shortId",
+      title: "Short link",
+      type: "string",
+      group: "seo",
+      description: "Branded l.gamelucia.com links for social posts. Generated automatically; locked after the first publish.",
+      initialValue: () => generateShortId(),
+      components: { input: ShortLinkInput },
+      validation: (r) =>
+        r.required().custom(async (value, context) => {
+          if (typeof value !== "string" || !SHORT_ID_RE.test(value)) return "Must be 7 characters from the short-link alphabet.";
+          const id = getPublishedId(context.document?._id ?? "");
+          const taken = await context
+            .getClient({ apiVersion: "2025-02-19" })
+            .fetch<number>(`count(*[_type == "article" && shortId == $value && !(_id in [$id, "drafts." + $id]) && !(_id in path("versions.*." + $id))])`, { value, id });
+          return taken > 0 ? "Another article already uses this short link. Regenerate it." : true;
+        }),
+    }),
   ],
   orderings: [{ title: "Newest", name: "publishedDesc", by: [{ field: "publishedAt", direction: "desc" }] }],
   preview: { select: { title: "title", subtitle: "category.title", media: "mainImage" } },

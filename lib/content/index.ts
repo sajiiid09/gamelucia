@@ -228,3 +228,15 @@ export async function getSitemapEntries(): Promise<SitemapEntry[]> {
 function stripNulls<T extends object>(o: T): Partial<T> {
   return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null && v !== undefined)) as Partial<T>;
 }
+
+/* ---------- Short links ---------- */
+
+export type ShortLinkTarget = { slug: string; path: string };
+
+/** Resolves an l.gamelucia.com id to its published article. Refreshed by the Sanity webhook. */
+export async function getShortLinkTarget(id: string): Promise<ShortLinkTarget | null> {
+  "use cache";
+  tag("article");
+  if (useFixtures) return null;
+  return fetchSanity<ShortLinkTarget>(Q.shortLinkTargetQuery, { id });
+}

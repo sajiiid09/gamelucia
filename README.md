@@ -123,6 +123,10 @@ sanity/                schemas + studio structure
 
 Publish articles and upload their images in Sanity Studio. Sanity is the source of truth for live content. Git ignores local editorial copies under `lib/content/seed/`, the old import script, and article assets under `public/media/gta6/`. The repository includes a synthetic article and shared game artwork for local layout checks.
 
+## Short links
+
+`l.gamelucia.com/{id}[/x|fb|yt|ig]` 302-redirects to the canonical article with platform UTMs. The subdomain serves no pages, ads or analytics. Ids live on each article (Studio → SEO → Short link, with copy buttons) and lock after the first publish. DNS, scripts, testing and ownership transfer are covered in [docs/short-links.md](docs/short-links.md).
+
 ## Known limitations
 - The launch articles are sourced from gameplay videos and published guides, not yet re-tested on our own save, so the verification ledger is empty on purpose. Fill it in the Studio after testing.
 - The logo is a temporary wordmark/icon. The social fallback image is generic.
