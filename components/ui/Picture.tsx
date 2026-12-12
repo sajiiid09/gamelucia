@@ -5,7 +5,7 @@ type Props = {
   img: Img;
   sizes: string;
   /** Fixed aspect box; prevents layout shift and keeps grids aligned. */
-  ratio?: "2/1" | "16/9" | "3/2" | "4/3" | "1/1" | "21/9";
+  ratio?: "2/1" | "16/9" | "3/2" | "4/3" | "1/1" | "21/9" | "5/6";
   priority?: boolean;
   className?: string;
 };

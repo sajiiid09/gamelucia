@@ -14,7 +14,7 @@ const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t==="light"||t=
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "GameLucia: GTA 6 guides, secrets and car locations", template: "%s | GameLucia" },
-  description: "Rare car locations, secret quests, hidden mechanics and comparisons for Grand Theft Auto VI, with the source behind every step.",
+  description: "Rare car locations, secret quests, hidden mechanics and comparisons for Grand Theft Auto VI.",
   applicationName: "GameLucia",
   robots: isIndexable ? { index: true, follow: true } : { index: false, follow: false },
   alternates: { types: { "application/rss+xml": "/feed.xml" } },

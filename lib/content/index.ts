@@ -12,6 +12,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { useFixtures } from "@/lib/env";
 import { sanityClient } from "@/lib/sanity/client";
 import * as Q from "@/lib/sanity/queries";
+import { SOCIAL_LINKS } from "@/lib/social";
 import { DEFAULT_PAGES } from "./default-pages";
 import * as F from "./fixtures";
 import type {
@@ -34,9 +35,9 @@ export * from "./types";
 const DEFAULT_SETTINGS: SiteSettings = {
   name: "GameLucia",
   tagline: "GTA 6 guides, secrets and car locations",
-  description: "Rare car locations, secret quests, hidden mechanics and comparisons for Grand Theft Auto VI, with the source behind every step.",
+  description: "Rare car locations, secret quests, hidden mechanics and comparisons for Grand Theft Auto VI.",
   emails: {},
-  social: [],
+  social: SOCIAL_LINKS,
   ads: { disabledSlots: [] },
 };
 
@@ -57,7 +58,8 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   tag("siteSettings");
   if (useFixtures) return F.fixtureSettings;
   const s = await fetchSanity<Partial<SiteSettings>>(Q.siteSettingsQuery);
-  return { ...DEFAULT_SETTINGS, ...stripNulls(s ?? {}) };
+  const merged = { ...DEFAULT_SETTINGS, ...stripNulls(s ?? {}) };
+  return merged.social.length ? merged : { ...merged, social: SOCIAL_LINKS };
 }
 
 /* ---------- Games and categories ---------- */

@@ -3,7 +3,7 @@
 The locked system. Pages share it. Change it on purpose and in this file first; `app/globals.css` is the source of truth for values.
 
 ## System
-- Genre: gaming news and guides portal. Structure follows the big portals (IGN, GameRant, GameSpot): dense listings, a hero with a latest rail, a trending strip, a sidebar and standard ad units.
+- Genre: gaming news and guides portal. Homepage structure follows GameRant (layout only, our own theme); see Home order below.
 - Theme: **Vice City sunset.** GTA VI's pink → orange → violet sky is the only accent family, on a near-black violet chrome.
 - Modes: light and dark. Dark follows the OS until the reader picks a mode with the header toggle. The choice is stored in `localStorage.theme` and applied before first paint by an inline script in `app/layout.tsx`.
 
@@ -30,8 +30,11 @@ Light and dark values live in `--light-*` and `--dark-*`; `[data-theme="dark"]`,
 ## Components
 - Listings: `StoryOverlay` (headline over image on a scrim, hero and top row), `StoryCard` (image + body card), `StoryRow` (thumb left), `StoryMini` (rail item, thumb right), `NumberedList` (sunset numerals, recency only), `CategoryIndex` (tiles with real counts).
 - Labels: `.chip`, a slanted HUD-style tag in the sunset gradient. Category name only.
+- Socials: `SocialIcons` (round icon buttons: header 2xl+, mobile menu, footer brand panel) and `SocialList` (icon + label + handle: footer Follow column, Follow us sidebar cards). Accounts live in `lib/social.ts`; Sanity `siteSettings.social` overrides when filled. They also feed Organization `sameAs`.
+- Home order (mirrors GameRant): hero (`StoryOverlay` lead + `LatestRail` with centred label and "More ↓"), four-up overlay band, **Shorts** (`ShortsRail`: 5 vertical 9:16 cards from our YouTube channels' RSS via `lib/youtube.ts`, cached hourly, plays in a `<dialog>`; links to YouTube without JS), **Videos** (`VideoCarousel`, long uploads, arrows) beside **Popular in GTA 6** (numbered section tiles), **Must-Read Guides** (1 big + 2 tall overlays), in-feed ad, **Latest** feed card (filter pills + large `StoryRow`) with sidebar (Trending now, Follow us, ads), map teaser. Shelf headings use `SectionHead` (title + "See more →"). Sections hide when YouTube returns nothing.
+- Footer: brand panel (logo, description, social icons), then columns: Games, Sections, GameLucia, Follow, Spotted a mistake.
 - Section headings: `.section-title`, uppercase display face with a sunset rule running to the edge.
-- Article: chip + type, big display H1, dek, byline between rules, 16:9 hero, Quick answer card, "In this guide" (`<details>`, open), body with H2s flagged by a pink side bar, steps as a numbered card, tables with a sunset header row, sources, author card, related cards. Right sidebar: medium rectangle, "More GTA 6" rail, half-page ad (sticky).
+- Article: chip + type, big display H1, dek, byline between rules, 16:9 hero, Quick answer card, "In this guide" (`<details>`, open), body with H2s flagged by a pink side bar, steps as a numbered card, tables with a sunset header row, changelog, author card, related cards. **No Sources section, citations or outlet credits** — articles are our own research. Right sidebar: medium rectangle, "More GTA 6" rail, Follow us card, half-page ad (sticky).
 
 ## Ads (portal standard units, all reserved to keep CLS at 0)
 | Slot | Where | Size reserved |
@@ -44,6 +47,8 @@ Light and dark values live in `--light-*` and `--dark-*`; `[data-theme="dark"]`,
 | `footer` | above the footer | 320x250 mobile / 728x90 desktop |
 
 Off by default. `NEXT_PUBLIC_ADS_DEBUG=true` shows the reserved boxes. Never mock creatives.
+
+Consent: banner (bottom card, Accept all / Reject all, equal size) only in the EEA, UK and Switzerland; everyone else is tracked without a prompt. Ad blockers get one dismissible modal per session (`AdblockNotice`): why ads matter, accordion steps per blocker (the reader's browser opens first), "reload" and "continue without" actions. It never blocks reading.
 
 ## Motion
 - Card images zoom 4% on hover (500ms), headline turns accent. Nothing else moves. Reduced motion ends transitions at once.

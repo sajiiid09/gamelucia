@@ -75,7 +75,6 @@ export function articleLd(a: Article): Json {
     articleSection: a.category.title,
     about: { "@type": "VideoGame", name: a.game.title },
     ...(a.tags.length ? { keywords: a.tags.join(", ") } : {}),
-    ...(a.sources.length ? { citation: a.sources.map((s) => s.url) } : {}),
     inLanguage: "en-US",
   };
 }

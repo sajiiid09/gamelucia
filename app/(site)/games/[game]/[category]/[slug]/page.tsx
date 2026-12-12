@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/ads/AdSlot";
-import { AuthorBox, Byline, Changelog, QuickAnswer, Related, Sources, VerificationLedger } from "@/components/article/ArticleParts";
+import { AuthorBox, Byline, Changelog, QuickAnswer, Related, VerificationLedger } from "@/components/article/ArticleParts";
 import { PortableBody } from "@/components/article/PortableBody";
 import { Toc } from "@/components/article/Toc";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Credit, Picture } from "@/components/ui/Picture";
-import { getArticle, getArticleParams, getArticles } from "@/lib/content";
+import { getArticle, getArticleParams, getArticles, getSiteSettings } from "@/lib/content";
 import { StoryMini } from "@/components/listing/StoryCard";
+import { SocialList } from "@/components/layout/SocialLinks";
 import { contentTypeLabel } from "@/lib/format";
 import { PLACEHOLDER, orPlaceholder } from "@/lib/params";
 import { articleLd, videoLd } from "@/lib/seo/jsonld";
@@ -70,7 +71,8 @@ export default async function ArticlePage({ params }: Props) {
   const a = await getArticle(game, category, slug);
   if (!a) notFound();
 
-  const more = (await getArticles({ game, limit: 7 })).filter((x) => x.slug !== a.slug).slice(0, 5);
+  const [moreRaw, settings] = await Promise.all([getArticles({ game, limit: 7 }), getSiteSettings()]);
+  const more = moreRaw.filter((x) => x.slug !== a.slug).slice(0, 5);
   const toc = extractToc(a.body);
   const videos = extractVideos(a.body);
   const slots = Object.fromEntries(adPositions(a.body).map((i, n) => [i, <AdSlot key={i} slot={IN_ARTICLE[n]} />]));
@@ -117,7 +119,6 @@ export default async function ArticlePage({ params }: Props) {
               <PortableBody value={a.body} slots={slots} />
               <div className="mt-14 space-y-12">
                 <Changelog a={a} />
-                <Sources a={a} />
                 <AuthorBox a={a} />
               </div>
             </div>
@@ -134,6 +135,12 @@ export default async function ArticlePage({ params }: Props) {
                       <StoryMini key={m.slug} a={m} />
                     ))}
                   </div>
+                </div>
+              ) : null}
+              {settings.social.length ? (
+                <div className="card px-5 py-4">
+                  <h2 className="section-title text-2xl">Follow us</h2>
+                  <SocialList links={settings.social} className="mt-4" />
                 </div>
               ) : null}
               <AdSlot slot="sidebar-sticky" />
