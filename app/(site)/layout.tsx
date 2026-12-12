@@ -23,7 +23,8 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       </main>
       <Footer cookieSettings={tracking} />
       {tracking ? <ConsentBanner /> : null}
-      <AdblockNotice />
+      {/* Ad-block notice only makes sense once ads run (NEXT_PUBLIC_ADS_ENABLED=true). */}
+      {ads.enabled && ads.client ? <AdblockNotice /> : null}
       <JsonLd data={[organizationLd(settings), websiteLd(settings)]} />
     </>
   );
