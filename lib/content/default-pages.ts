@@ -78,7 +78,7 @@ export const DEFAULT_PAGES: Record<string, Page> = {
       h2("Trademarks and game content"),
       p("Game titles, logos, artwork and other game content belong to their respective owners. GameLucia is an independent publication and is not affiliated with or endorsed by any game publisher or developer unless we say so."),
       h2("External links"),
-      p("We link to other sites as sources and for further reading. We are not responsible for their content."),
+      p("We may link to other sites for further reading. We are not responsible for their content."),
       h2("Changes"),
       p("We may update these terms. The date on this page shows the latest version."),
     ],

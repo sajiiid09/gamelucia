@@ -12,7 +12,6 @@ const article: Article = {
   category: { slug: "missions", title: "Missions", gameSlug: "gta-6" },
   authors: [{ slug: "a", name: "A", sameAs: [] }],
   body: [],
-  sources: [],
   changelog: [],
   tags: [],
   related: [],

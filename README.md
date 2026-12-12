@@ -87,7 +87,8 @@ Every content query is cached with the tag `sanity` (plus its document type). A 
 ### Search engines and analytics
 - **Google Search Console**: verify with `GOOGLE_SITE_VERIFICATION` (or DNS), submit `https://<domain>/sitemap.xml`.
 - **Bing Webmaster Tools**: verify with `BING_SITE_VERIFICATION` or import from Search Console; submit the sitemap. Bing also feeds ChatGPT search.
-- **GA4**: set `NEXT_PUBLIC_GA_ID`. Consent Mode v2 defaults to *denied*; analytics only record after a consent update.
+- **GA4**: set `NEXT_PUBLIC_GA_ID`. Consent Mode v2 defaults to *granted* worldwide and *denied* in the EEA, UK and Switzerland (`lib/consent.ts`). Only readers there see the cookie banner (`components/consent/ConsentBanner.tsx`, geo from `/api/geo` via `x-vercel-ip-country`); their choice is stored in `localStorage["gl-consent"]` and reopened from the footer "Cookie settings" link. Test locally with `?geo=GB`.
+- **Ad-block notice**: `components/ads/AdblockNotice.tsx` shows a dismissible modal with per-blocker steps, once per browser session, after the cookie banner is answered. Test locally with `?adblock=1`.
 - `robots.txt` allows search and AI-search crawlers (OAI-SearchBot, ChatGPT-User, GPTBot, PerplexityBot, ClaudeBot, Google-Extended…) and blocks `/studio`, `/api/`, `/search`.
 
 ### Ads (AdSense)

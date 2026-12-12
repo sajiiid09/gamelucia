@@ -74,26 +74,6 @@ export function QuickAnswer({ text }: { text?: string }) {
   );
 }
 
-export function Sources({ a }: { a: Article }) {
-  if (!a.sources.length) return null;
-  return (
-    <section aria-labelledby="sources" className="font-ui">
-      <h2 id="sources" className="section-title text-2xl">
-        Sources
-      </h2>
-      <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-ink-2 marker:text-muted">
-        {a.sources.map((s) => (
-          <li key={s.url}>
-            <a href={s.url} rel="noopener" className="underline decoration-rule underline-offset-4 hover:decoration-ink">
-              {s.label}
-            </a>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
 export function Changelog({ a }: { a: Article }) {
   if (!a.changelog.length) return null;
   return (

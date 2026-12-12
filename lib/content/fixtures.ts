@@ -1,3 +1,4 @@
+import { SOCIAL_LINKS } from "../social";
 import type { Article, ArticleCard, Author, CategorySummary, Game, GameMap, GameSummary, SiteSettings } from "./types";
 
 const game: GameSummary = { slug: "gta-6", title: "Grand Theft Auto VI", shortTitle: "GTA 6", kind: "game" };
@@ -21,9 +22,9 @@ const gameArtwork = {
 export const fixtureSettings: SiteSettings = {
   name: "GameLucia",
   tagline: "GTA 6 guides, secrets and car locations",
-  description: "Rare car locations, secret quests, hidden mechanics and comparisons for Grand Theft Auto VI, with the source behind every step.",
+  description: "Rare car locations, secret quests, hidden mechanics and comparisons for Grand Theft Auto VI.",
   emails: { editorial: "editorial@gamelucia.com", corrections: "corrections@gamelucia.com", advertising: "ads@gamelucia.com" },
-  social: [],
+  social: SOCIAL_LINKS,
   ads: { disabledSlots: [] },
 };
 
@@ -66,7 +67,6 @@ const previewArticle: Article = {
     },
   ],
   authors: [author],
-  sources: [],
   changelog: [],
   tags: [],
   related: [],

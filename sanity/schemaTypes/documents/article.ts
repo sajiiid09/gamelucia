@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType, getPublishedId } from "sanity";
 import { generateShortId, SHORT_ID_RE } from "../../../lib/short-links";
+import { nextRotationAuthor, ROTATION_AUTHORS, ROTATION_COUNTS_QUERY } from "../../../lib/authors";
 import { ShortLinkInput } from "../../components/ShortLinkInput";
 
 export const CONTENT_TYPES = [
@@ -46,7 +47,21 @@ export const article = defineType({
     defineField({ name: "excerpt", type: "text", rows: 2, group: "content", description: "Used on listings and as the default meta description.", validation: (r) => r.required().max(200) }),
     defineField({ name: "mainImage", type: "imageWithAlt", group: "content" }),
     defineField({ name: "body", type: "portableText", group: "content" }),
-    defineField({ name: "authors", type: "array", group: "content", of: [defineArrayMember({ type: "reference", to: [{ type: "author" }] })], validation: (r) => r.required().min(1) }),
+    defineField({
+      name: "authors",
+      type: "array",
+      group: "content",
+      of: [defineArrayMember({ type: "reference", to: [{ type: "author" }] })],
+      description: "New articles start with the next author in the rotation (lib/authors.ts).",
+      initialValue: async (_params, { getClient }) => {
+        const rows = await getClient({ apiVersion: "2025-02-19" }).fetch<{ _id: string; count: number }[]>(ROTATION_COUNTS_QUERY, {
+          ids: ROTATION_AUTHORS.map((a) => a.id),
+        });
+        const id = nextRotationAuthor(Object.fromEntries(rows.map((r) => [r._id, r.count])));
+        return [{ _type: "reference", _ref: id, _key: id }];
+      },
+      validation: (r) => r.required().min(1),
+    }),
     defineField({ name: "publishedAt", type: "datetime", group: "content", validation: (r) => r.required() }),
     defineField({
       name: "updatedAt",
@@ -66,12 +81,6 @@ export const article = defineType({
         defineField({ name: "testedAt", type: "date" }),
         defineField({ name: "notes", type: "text", rows: 2 }),
       ],
-    }),
-    defineField({
-      name: "sources",
-      type: "array",
-      group: "evidence",
-      of: [defineArrayMember({ type: "object", name: "source", fields: [defineField({ name: "label", type: "string", validation: (r) => r.required() }), defineField({ name: "url", type: "url", validation: (r) => r.required() })] })],
     }),
     defineField({
       name: "changelog",

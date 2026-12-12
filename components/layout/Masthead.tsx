@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { getArticles, getGame, getGames } from "@/lib/content";
+import { getArticles, getGame, getGames, getSiteSettings } from "@/lib/content";
 import { articleHref, categoryHref, gameHref, mapHref } from "@/lib/urls";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { SocialIcons } from "./SocialLinks";
 import { ThemeToggle } from "./ThemeToggle";
 
 function SearchIcon() {
@@ -44,7 +45,7 @@ export function Logo() {
 }
 
 export async function Masthead() {
-  const [games, trending] = await Promise.all([getGames(), getArticles({ limit: 5 })]);
+  const [games, trending, settings] = await Promise.all([getGames(), getArticles({ limit: 5 }), getSiteSettings()]);
   const primary = games[0] ? await getGame(games[0].slug) : null;
   const sections = primary
     ? [
@@ -82,6 +83,7 @@ export async function Masthead() {
           )}
 
           <div className="ml-auto flex items-center gap-2">
+            <SocialIcons links={settings.social} className="hidden 2xl:flex" />
             <div className="hidden md:block">
               <SearchForm id="search-desktop" />
             </div>
@@ -117,6 +119,10 @@ export async function Masthead() {
                     ))}
                   </ul>
                 </nav>
+                <div className="mt-4 border-t border-rule pt-4">
+                  <p className="text-xs font-semibold tracking-wide text-muted uppercase">Follow GameLucia</p>
+                  <SocialIcons links={settings.social} className="mt-2" />
+                </div>
               </div>
             </details>
           </div>
@@ -127,6 +133,13 @@ export async function Masthead() {
             <div className="container-site flex h-9 items-center gap-4 overflow-hidden text-[0.8125rem] font-semibold">
               <span className="shrink-0 font-display text-base font-bold uppercase">Trending</span>
               <ul className="flex min-w-0 items-center gap-x-5 overflow-x-auto whitespace-nowrap [scrollbar-width:none]">
+                {sections.map((s) => (
+                  <li key={s.href} className="shrink-0 lg:hidden">
+                    <Link href={s.href} className="font-bold uppercase hover:underline">
+                      {s.label}
+                    </Link>
+                  </li>
+                ))}
                 {trending.map((a) => (
                   <li key={a.slug} className="shrink-0">
                     <Link href={articleHref(a)} className="hover:underline">

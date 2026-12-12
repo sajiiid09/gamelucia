@@ -98,7 +98,6 @@ export const articleQuery = defineQuery(`*[_type == "article" && ${PUBLISHED}
   quickAnswer,
   "body": coalesce(${BODY}, []),
   verification,
-  "sources": coalesce(sources, []),
   "changelog": coalesce(changelog | order(date desc), []),
   "tags": coalesce(tags, []),
   "authors": coalesce(authors[]->{ ...${AUTHOR_SUMMARY}, shortBio, "sameAs": coalesce(sameAs, []) }, []),
@@ -154,7 +153,7 @@ export const sitemapQuery = defineQuery(`{
   },
   "games": *[_type == "game" && defined(slug.current)]{ "path": "/games/" + slug.current, "lastModified": _updatedAt, "hasMap": count(*[_type == "gameMap" && references(^._id)]) > 0 },
   "categories": *[_type == "category" && defined(slug.current)]{ "path": "/games/" + game->slug.current + "/" + slug.current, "lastModified": _updatedAt },
-  "authors": *[_type == "author" && defined(slug.current)]{ "path": "/authors/" + slug.current, "lastModified": _updatedAt },
+  "authors": *[_type == "author" && defined(slug.current) && count(*[_type == "article" && references(^._id)]) > 0]{ "path": "/authors/" + slug.current, "lastModified": _updatedAt },
   "pages": *[_type == "page" && defined(slug.current) && seo.noindex != true]{ "path": "/" + slug.current, "lastModified": _updatedAt }
 }`);
 

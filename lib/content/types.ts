@@ -110,14 +110,12 @@ export type Verification = {
   notes?: string;
 };
 
-export type Source = { label: string; url: string };
 export type ChangeLogEntry = { date: string; note: string };
 
 export type Article = Omit<ArticleCard, "authors"> & {
   quickAnswer?: string;
   body: Body;
   verification?: Verification;
-  sources: Source[];
   changelog: ChangeLogEntry[];
   tags: string[];
   related: ArticleCard[];
