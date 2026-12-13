@@ -21,6 +21,7 @@ export const PLATFORMS = {
   fb: { label: "Facebook", source: "facebook" },
   yt: { label: "YouTube", source: "youtube" },
   ig: { label: "Instagram", source: "instagram" },
+  tt: { label: "TikTok", source: "tiktok" },
 } as const;
 export type Platform = keyof typeof PLATFORMS;
 

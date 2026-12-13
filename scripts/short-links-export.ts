@@ -30,7 +30,7 @@ async function main() {
     links: Object.fromEntries(shortUrls(r.shortId).map((l) => [l.key, l.url])),
   }));
 
-  const json = { exportedAt: new Date().toISOString(), site: SITE, contract: "/{shortId}[/{x|fb|yt|ig}] → 302 to destination with utm_source/utm_medium=social/utm_campaign=slug", platforms: PLATFORMS, links: records };
+  const json = { exportedAt: new Date().toISOString(), site: SITE, contract: "/{shortId}[/{x|fb|yt|ig|tt}] → 302 to destination with utm_source/utm_medium=social/utm_campaign=slug", platforms: PLATFORMS, links: records };
   writeFileSync(path.join(OUT, "short-links.json"), JSON.stringify(json, null, 2));
 
   const cols = ["shortId", "articleId", "slug", "published", "destination", "link", ...(Object.keys(PLATFORMS) as Platform[])];

@@ -114,6 +114,8 @@ export type ChangeLogEntry = { date: string; note: string };
 
 export type Article = Omit<ArticleCard, "authors"> & {
   quickAnswer?: string;
+  /** Permanent id for l.gamelucia.com/{shortId} links. */
+  shortId?: string;
   body: Body;
   verification?: Verification;
   changelog: ChangeLogEntry[];

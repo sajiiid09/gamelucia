@@ -84,6 +84,7 @@ describe("short hosts and links", () => {
       "https://l.gamelucia.com/k7q2m9a/fb",
       "https://l.gamelucia.com/k7q2m9a/yt",
       "https://l.gamelucia.com/k7q2m9a/ig",
+      "https://l.gamelucia.com/k7q2m9a/tt",
     ]);
   });
 });
