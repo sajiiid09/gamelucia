@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AuthorBox, Byline, Changelog, QuickAnswer, Related, VerificationLedger } from "@/components/article/ArticleParts";
 import { PortableBody } from "@/components/article/PortableBody";
+import { ShareLinks } from "@/components/article/ShareLinks";
 import { Toc } from "@/components/article/Toc";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -16,6 +17,7 @@ import { articleLd, videoLd } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { extractToc, extractVideos } from "@/lib/toc";
 import { articleHref, categoryHref, gameHref } from "@/lib/urls";
+import { siteUrl } from "@/lib/env";
 
 export const ensureStatic = "navigation";
 // Fully static page per URL; params are read before render so unknown slugs return a real 404.
@@ -75,6 +77,7 @@ export default async function ArticlePage({ params }: Props) {
   const more = moreRaw.filter((x) => x.slug !== a.slug).slice(0, 5);
   const toc = extractToc(a.body);
   const videos = extractVideos(a.body);
+  const canonical = `${siteUrl}${articleHref(a)}`;
   const slots = Object.fromEntries(adPositions(a.body).map((i, n) => [i, <AdSlot key={i} slot={IN_ARTICLE[n]} />]));
 
   return (
@@ -97,8 +100,9 @@ export default async function ArticlePage({ params }: Props) {
               </p>
               <h1 className="mt-3 font-display text-[length:var(--text-display)] leading-[1.02] font-bold">{a.title}</h1>
               {a.excerpt ? <p className="mt-4 text-xl leading-snug text-ink-2">{a.excerpt}</p> : null}
-              <div className="mt-5 border-y border-rule py-3">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-y border-rule py-3">
                 <Byline a={a} />
+                <ShareLinks variant="compact" shortId={a.shortId} url={canonical} title={a.title} />
               </div>
             </header>
 
@@ -118,6 +122,7 @@ export default async function ArticlePage({ params }: Props) {
             <div className="mt-8 max-w-[var(--measure)]">
               <PortableBody value={a.body} slots={slots} />
               <div className="mt-14 space-y-12">
+                <ShareLinks variant="panel" shortId={a.shortId} url={canonical} title={a.title} />
                 <Changelog a={a} />
                 <AuthorBox a={a} />
               </div>

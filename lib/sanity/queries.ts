@@ -96,6 +96,7 @@ export const articleQuery = defineQuery(`*[_type == "article" && ${PUBLISHED}
   && slug.current == $slug && game->slug.current == $game && category->slug.current == $category][0]{
   ...${CARD},
   quickAnswer,
+  shortId,
   "body": coalesce(${BODY}, []),
   verification,
   "changelog": coalesce(changelog | order(date desc), []),
