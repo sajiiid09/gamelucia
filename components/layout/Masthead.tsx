@@ -69,29 +69,39 @@ export async function Masthead() {
           <Logo />
 
           {primary ? (
-            <nav aria-label="Primary" className="hidden min-w-0 flex-1 lg:block">
-              <ul className="flex items-center gap-x-1 overflow-x-auto text-[0.9375rem] font-semibold whitespace-nowrap">
-                <li>
-                  <Link href={gameHref(primary)} className="rounded-full px-3 py-2 text-ink hover:bg-paper-3">
-                    {primary.shortTitle}
-                  </Link>
-                </li>
-                {sections.map((s) => (
-                  <li key={s.href}>
-                    <Link href={s.href} className="rounded-full px-3 py-2 text-ink-2 hover:bg-paper-3 hover:text-ink">
-                      {s.label}
-                    </Link>
-                  </li>
-                ))}
-                {topics.length ? <li aria-hidden="true" className="mx-2 h-5 w-px bg-rule" /> : null}
-                {topics.map((s) => (
-                  <li key={s.href}>
-                    <Link href={s.href} className="rounded-full px-3 py-2 text-ink hover:bg-paper-3">
+            <nav aria-label="Primary" className="hidden min-w-0 flex-1 items-center gap-x-1 text-[0.9375rem] font-semibold whitespace-nowrap xl:flex">
+              {/* Never scrolls and never wraps a label: items that don't fit drop to a hidden second row. */}
+              <ul className="flex h-10 min-w-0 flex-wrap items-center gap-x-1 overflow-hidden">
+                {[{ label: primary.shortTitle, href: gameHref(primary), main: true }, ...sections].map((s) => (
+                  <li key={s.href} className="flex h-10 shrink-0 items-center">
+                    <Link
+                      href={s.href}
+                      className={`rounded-full px-3 py-2 whitespace-nowrap hover:bg-paper-3 ${"main" in s ? "text-ink" : "text-ink-2 hover:text-ink"}`}
+                    >
                       {s.label}
                     </Link>
                   </li>
                 ))}
               </ul>
+              {topics.length ? (
+                <details className="group relative shrink-0">
+                  <summary className="flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-ink hover:bg-paper-3 [&::-webkit-details-marker]:hidden">
+                    More
+                    <svg className="size-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden="true">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <ul className="absolute top-full left-0 z-50 mt-2 min-w-48 rounded-[var(--radius)] border border-rule bg-paper-2 p-2">
+                    {topics.map((s) => (
+                      <li key={s.href}>
+                        <Link href={s.href} className="block rounded-full px-3 py-2 whitespace-nowrap text-ink hover:bg-paper-3">
+                          {s.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : null}
             </nav>
           ) : (
             <div className="flex-1" />
@@ -103,7 +113,7 @@ export async function Masthead() {
               <SearchForm id="search-desktop" />
             </div>
             <ThemeToggle />
-            <details className="group relative lg:hidden">
+            <details className="group relative xl:hidden">
               <summary aria-label="Menu" className="grid size-10 place-items-center rounded-full text-ink hover:bg-paper-3">
                 <svg className="size-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden="true">
                   <path d="M4 7h16M4 12h16M4 17h16" />
@@ -147,9 +157,9 @@ export async function Masthead() {
           <div className="sunset-bar">
             <div className="container-site flex h-9 items-center gap-4 overflow-hidden text-[0.8125rem] font-semibold">
               <span className="shrink-0 font-display text-base font-bold uppercase">Trending</span>
-              <ul className="flex min-w-0 items-center gap-x-5 overflow-x-auto whitespace-nowrap [scrollbar-width:none]">
+              <ul className="no-scrollbar flex min-w-0 items-center gap-x-5 overflow-x-auto whitespace-nowrap">
                 {[...sections, ...topics].map((s) => (
-                  <li key={s.href} className="shrink-0 lg:hidden">
+                  <li key={s.href} className="shrink-0 xl:hidden">
                     <Link href={s.href} className="font-bold uppercase hover:underline">
                       {s.label}
                     </Link>
