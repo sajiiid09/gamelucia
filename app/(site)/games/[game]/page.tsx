@@ -42,8 +42,8 @@ export default async function GameHubPage({ params }: PageProps<"/games/[game]">
   const latestList = latest.filter((a) => a.slug !== lead?.slug).slice(0, 6);
 
   const facts = [
-    ["Developer", game.developer],
-    ["Platforms", game.platforms.join(", ")],
+    [game.kind === "game" ? "Developer" : "Studio", game.developer],
+    [game.kind === "game" ? "Platforms" : "Where to watch", game.platforms.join(", ")],
     ["Released", game.releaseDate ? formatDate(game.releaseDate) : undefined],
   ].filter((f): f is [string, string] => Boolean(f[1]));
 

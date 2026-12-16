@@ -11,5 +11,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const all = [{ path: "/" }, { path: "/games" }, ...STATIC_PAGE_SLUGS.map((s) => ({ path: `/${s}` })), ...entries];
   return all
     .filter((e) => !seen.has(e.path) && seen.add(e.path))
-    .map((e) => ({ url: absoluteUrl(e.path), ...("lastModified" in e && e.lastModified ? { lastModified: e.lastModified } : {}) }));
+    .map((e) => ({
+      url: absoluteUrl(e.path),
+      ...("lastModified" in e && e.lastModified ? { lastModified: e.lastModified } : {}),
+      // Image sitemap: lets Google Images index every article image and send clicks to its article.
+      ...("images" in e && e.images?.length ? { images: e.images } : {}),
+    }));
 }

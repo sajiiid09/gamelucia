@@ -172,4 +172,4 @@ export type GameMap = {
 
 export type SearchFilters = { q: string; game?: string; type?: ContentType };
 
-export type SitemapEntry = { path: string; lastModified?: string };
+export type SitemapEntry = { path: string; lastModified?: string; /** Absolute image URLs on the page, for the image sitemap. */ images?: string[] };
