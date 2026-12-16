@@ -68,7 +68,9 @@ export async function getGames(): Promise<GameSummary[]> {
   "use cache";
   tag("game");
   if (useFixtures) return F.fixtureGames;
-  return (await fetchSanity<GameSummary[]>(Q.gamesQuery)) ?? [];
+  const games = (await fetchSanity<GameSummary[]>(Q.gamesQuery)) ?? [];
+  // GTA 6 is the site's main game: callers treat games[0] as the primary hub.
+  return games.sort((a, b) => Number(b.slug === "gta-6") - Number(a.slug === "gta-6"));
 }
 
 export async function getGame(game: string): Promise<Game | null> {
@@ -223,7 +225,7 @@ export async function getSitemapEntries(): Promise<SitemapEntry[]> {
   if (!data) return [];
   const mapEntries = (data.games ?? []).filter((g) => g.hasMap).map((g) => ({ path: `${g.path}/map`, lastModified: g.lastModified }));
   return [...(data.games ?? []), ...mapEntries, ...(data.categories ?? []), ...(data.articles ?? []), ...(data.authors ?? []), ...(data.pages ?? [])].map(
-    ({ path, lastModified }) => ({ path, lastModified }),
+    ({ path, lastModified, images }: SitemapEntry) => ({ path, lastModified, ...(images?.length ? { images } : {}) }),
   );
 }
 

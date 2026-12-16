@@ -44,15 +44,22 @@ export function Logo() {
   );
 }
 
+const PRIMARY_GAME = "gta-6";
+
 export async function Masthead() {
   const [games, trending, settings] = await Promise.all([getGames(), getArticles({ limit: 5 }), getSiteSettings()]);
-  const primary = games[0] ? await getGame(games[0].slug) : null;
+  // GTA 6 is the site's main game; games sort by title, so pick it by slug.
+  const primarySummary = games.find((g) => g.slug === PRIMARY_GAME) ?? games[0];
+  const primary = primarySummary ? await getGame(primarySummary.slug) : null;
   const sections = primary
     ? [
         ...primary.categories.filter((c) => c.count > 0).map((c) => ({ label: c.title, href: categoryHref(c) })),
         ...(primary.hasMap ? [{ label: "Map", href: mapHref(primary) }] : []),
       ]
     : [];
+  const otherGames = games.filter((g) => g.slug !== primarySummary?.slug);
+  const topics = otherGames.map((g) => ({ label: g.shortTitle, href: gameHref(g) }));
+  const hubs = primarySummary ? [primarySummary, ...otherGames] : games;
 
   return (
     <>
@@ -72,6 +79,14 @@ export async function Masthead() {
                 {sections.map((s) => (
                   <li key={s.href}>
                     <Link href={s.href} className="rounded-full px-3 py-2 text-ink-2 hover:bg-paper-3 hover:text-ink">
+                      {s.label}
+                    </Link>
+                  </li>
+                ))}
+                {topics.length ? <li aria-hidden="true" className="mx-2 h-5 w-px bg-rule" /> : null}
+                {topics.map((s) => (
+                  <li key={s.href}>
+                    <Link href={s.href} className="rounded-full px-3 py-2 text-ink hover:bg-paper-3">
                       {s.label}
                     </Link>
                   </li>
@@ -103,7 +118,7 @@ export async function Masthead() {
                 </div>
                 <nav aria-label="Sections" className="mt-3 md:mt-0">
                   <ul className="divide-y divide-rule">
-                    {games.map((g) => (
+                    {hubs.map((g) => (
                       <li key={g.slug}>
                         <Link href={gameHref(g)} className="block py-3 font-display text-xl font-bold text-ink uppercase">
                           {g.shortTitle} hub
@@ -133,7 +148,7 @@ export async function Masthead() {
             <div className="container-site flex h-9 items-center gap-4 overflow-hidden text-[0.8125rem] font-semibold">
               <span className="shrink-0 font-display text-base font-bold uppercase">Trending</span>
               <ul className="flex min-w-0 items-center gap-x-5 overflow-x-auto whitespace-nowrap [scrollbar-width:none]">
-                {sections.map((s) => (
+                {[...sections, ...topics].map((s) => (
                   <li key={s.href} className="shrink-0 lg:hidden">
                     <Link href={s.href} className="font-bold uppercase hover:underline">
                       {s.label}

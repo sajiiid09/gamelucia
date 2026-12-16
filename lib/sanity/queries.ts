@@ -150,7 +150,8 @@ export const gameMapQuery = defineQuery(`*[_type == "gameMap" && game->slug.curr
 export const sitemapQuery = defineQuery(`{
   "articles": *[_type == "article" && ${PUBLISHED} && seo.noindex != true]{
     "path": "/games/" + game->slug.current + "/" + category->slug.current + "/" + slug.current,
-    "lastModified": coalesce(updatedAt, publishedAt)
+    "lastModified": coalesce(updatedAt, publishedAt),
+    "images": array::compact([mainImage.asset->url] + body[_type == "imageWithAlt"].asset->url)
   },
   "games": *[_type == "game" && defined(slug.current)]{ "path": "/games/" + slug.current, "lastModified": _updatedAt, "hasMap": count(*[_type == "gameMap" && references(^._id)]) > 0 },
   "categories": *[_type == "category" && defined(slug.current)]{ "path": "/games/" + game->slug.current + "/" + slug.current, "lastModified": _updatedAt },
