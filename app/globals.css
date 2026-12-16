@@ -434,3 +434,12 @@ details > summary::-webkit-details-marker {
     min-height: var(--ad-min-lg);
   }
 }
+
+/* Swipeable rows (mobile trending bar): scroll by touch, never show a scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

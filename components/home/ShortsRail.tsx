@@ -30,7 +30,7 @@ export function ShortsRail({ items }: { items: ShortItem[] }) {
 
   return (
     <>
-      <ul className="-mx-[var(--gutter,1rem)] flex snap-x snap-mandatory scroll-px-[var(--gutter,1rem)] gap-4 overflow-x-auto px-[var(--gutter,1rem)] pb-2 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
+      <ul className="-mx-[var(--gutter,1rem)] flex snap-x snap-mandatory scroll-px-[var(--gutter,1rem)] gap-4 no-scrollbar overflow-x-auto px-[var(--gutter,1rem)] pb-2 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
         {items.map((s, i) => (
           <li key={s.videoId} className="w-[62%] shrink-0 snap-start sm:w-[38%] md:w-[28%] lg:w-auto">
             <a
