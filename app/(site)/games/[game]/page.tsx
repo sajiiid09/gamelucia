@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/games/[game]">): 
   const { game: slug } = await params;
   const game = slug === PLACEHOLDER ? null : await getGame(slug);
   if (!game) return {};
-  return buildMetadata({ title: game.kind === "game" ? `${game.title} guides, walkthroughs and map` : `${game.title}: endings, theories and news`, description: game.description, path: gameHref(game), seo: game.seo, image: game.heroImage });
+  return buildMetadata({ title: game.kind === "game" ? `${game.title} guides, walkthroughs and map` : `${game.title} endings, theories and news`, description: game.description, path: gameHref(game), seo: game.seo, image: game.heroImage });
 }
 
 export default async function GameHubPage({ params }: PageProps<"/games/[game]">) {
