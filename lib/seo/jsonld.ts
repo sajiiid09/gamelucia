@@ -2,13 +2,16 @@
  * Schema.org builders. They only emit fields backed by real CMS data:
  * a missing value is omitted, never invented.
  */
-import type { Article, Author, Img, SiteSettings, YouTubeVideo } from "@/lib/content/types";
+import type { Article, Author, Img, SiteSettings, TopicKind, YouTubeVideo } from "@/lib/content/types";
 import { absoluteUrl, articleHref, authorHref } from "@/lib/urls";
 
 type Json = Record<string, unknown>;
 
 const ORG_ID = () => absoluteUrl("/#organization");
 const SITE_ID = () => absoluteUrl("/#website");
+
+/** Schema.org type of the work an article is about. */
+const WORK_TYPE: Record<TopicKind, string> = { game: "VideoGame", film: "Movie", show: "TVSeries" };
 
 const imageObject = (img?: Img) => (img ? { "@type": "ImageObject", url: absoluteUrl(img.src), width: img.width, height: img.height } : undefined);
 
@@ -19,7 +22,7 @@ export function organizationLd(s: SiteSettings): Json {
     "@id": ORG_ID(),
     name: s.name,
     url: absoluteUrl("/"),
-    logo: { "@type": "ImageObject", url: absoluteUrl("/icon.png"), width: 512, height: 512 },
+    logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png"), width: 512, height: 512 },
     ...(s.social.length ? { sameAs: s.social.map((x) => x.url) } : {}),
     ...(s.emails.editorial ? { email: s.emails.editorial } : {}),
   };
@@ -73,7 +76,7 @@ export function articleLd(a: Article): Json {
     publisher: { "@id": ORG_ID() },
     isPartOf: { "@id": SITE_ID() },
     articleSection: a.category.title,
-    about: { "@type": "VideoGame", name: a.game.title },
+    about: { "@type": WORK_TYPE[a.game.kind] ?? WORK_TYPE.game, name: a.game.title },
     ...(a.tags.length ? { keywords: a.tags.join(", ") } : {}),
     inLanguage: "en-US",
   };

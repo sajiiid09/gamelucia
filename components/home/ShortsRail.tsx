@@ -31,7 +31,7 @@ export function ShortsRail({ items }: { items: ShortItem[] }) {
   return (
     <>
       <ul className="-mx-[var(--gutter,1rem)] flex snap-x snap-mandatory scroll-px-[var(--gutter,1rem)] gap-4 no-scrollbar overflow-x-auto px-[var(--gutter,1rem)] pb-2 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
-        {items.map((s, i) => (
+        {items.map((s) => (
           <li key={s.videoId} className="w-[62%] shrink-0 snap-start sm:w-[38%] md:w-[28%] lg:w-auto">
             <a
               href={s.url}
@@ -51,7 +51,6 @@ export function ShortsRail({ items }: { items: ShortItem[] }) {
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 20vw, (min-width: 768px) 28vw, 62vw"
-                  priority={i < 2}
                   className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(to_top,oklch(10%_0.03_290/0.92)_0%,oklch(10%_0.03_290/0.35)_45%,transparent_70%)]" aria-hidden="true" />
