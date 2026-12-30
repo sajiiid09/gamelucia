@@ -76,7 +76,7 @@ export default async function HomePage() {
       {/* 3. Shorts */}
       {shorts.length ? (
         <section aria-labelledby="shorts" className="container-site pt-10">
-          <SectionHead id="shorts" title="Shorts" href={shortsHref} external />
+          <SectionHead id="shorts" title="Shorts" href={shortsHref} external linkLabel="More Shorts" />
           <ShortsRail items={shorts} />
         </section>
       ) : null}
@@ -86,7 +86,7 @@ export default async function HomePage() {
         <div className="container-site grid grid-cols-1 gap-10 pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           {longVideos.length ? (
             <section aria-labelledby="videos" className="min-w-0">
-              <SectionHead id="videos" title="Videos" href={`https://www.youtube.com/${YOUTUBE_CHANNELS[0].handle}/videos`} external />
+              <SectionHead id="videos" title="Videos" href={`https://www.youtube.com/${YOUTUBE_CHANNELS[0].handle}/videos`} external linkLabel="More videos" />
               <VideoCarousel items={longVideos} />
             </section>
           ) : null}
@@ -102,7 +102,7 @@ export default async function HomePage() {
       {/* 5. Featured: one big, two tall */}
       {featured.length === 3 ? (
         <section aria-labelledby="featured" className="container-site pt-10">
-          <SectionHead id="featured" title="Must-Read Guides" href={game ? `/games/${game.slug}` : undefined} />
+          <SectionHead id="featured" title="Must-Read Guides" href={game ? `/games/${game.slug}` : undefined} linkLabel={game ? `All ${game.shortTitle} guides` : undefined} />
           <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
             <StoryOverlay a={featured[0]} ratio="16/9" sizes="(min-width: 768px) 50vw, 100vw" />
             {featured.slice(1).map((a) => (

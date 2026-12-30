@@ -23,8 +23,11 @@
 # Local editorial copies. Publish articles and their images through Sanity.
 /lib/content/seed/
 /scripts/seed-sanity.ts
+/scripts/seo-fixes-*.ts
 /public/media/gta6/*
 /public/media/valorant/*
+/public/media/dune/*
+/public/media/avengers/*
 !/public/media/gta6/key-art-jason-lucia.jpg
 
 # misc

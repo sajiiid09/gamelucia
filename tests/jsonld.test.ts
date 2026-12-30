@@ -31,6 +31,11 @@ describe("json-ld", () => {
     expect(articleLd({ ...article, contentType: "news" })["@type"]).toBe("NewsArticle");
   });
 
+  it("types the subject by topic kind", () => {
+    const about = (kind: "game" | "film" | "show") => (articleLd({ ...article, game: { ...article.game, kind } }).about as { "@type": string })["@type"];
+    expect([about("game"), about("film"), about("show")]).toEqual(["VideoGame", "Movie", "TVSeries"]);
+  });
+
   it("omits VideoObject without an upload date", () => {
     expect(videoLd({ videoId: "QdBZY2fkU-0", title: "T" })).toBeNull();
     expect(videoLd({ videoId: "QdBZY2fkU-0", title: "T", uploadDate: "2023-12-05" })?.["@type"]).toBe("VideoObject");

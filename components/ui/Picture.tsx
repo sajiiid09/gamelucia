@@ -18,7 +18,7 @@ export function Picture({ img, sizes, ratio = "16/9", priority = false, classNam
         alt={img.alt}
         fill
         sizes={sizes}
-        priority={priority}
+        {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
         className="object-cover"
         {...(img.lqip ? { placeholder: "blur" as const, blurDataURL: img.lqip } : {})}
       />
