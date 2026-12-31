@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getGame, getGames, getSiteSettings } from "@/lib/content";
-import { categoryHref, gameHref, mapHref } from "@/lib/urls";
+import { categoryHref, gameHref, mapHref, PLAY_PATH } from "@/lib/urls";
 import { CookieSettingsButton } from "@/components/consent/ConsentBanner";
 import { Logo } from "./Masthead";
 import { SocialIcons, SocialList } from "./SocialLinks";
@@ -57,7 +57,7 @@ export async function Footer({ cookieSettings = false }: { cookieSettings?: bool
 
       {/* Link columns */}
       <div className="container-site grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-4 lg:grid-cols-5">
-        <Column label="Games" links={games.map((g) => [g.title, gameHref(g)])} />
+        <Column label="Games" links={[...games.map((g): [string, string] => [g.title, gameHref(g)]), ["Free browser games", PLAY_PATH]]} />
         <Column label="Sections" links={sections} />
         <Column
           label="GameLucia"

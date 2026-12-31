@@ -1,6 +1,7 @@
 import { siteUrl } from "@/lib/env";
 import type { ArticleCard, CategorySummary, GameSummary } from "@/lib/content/types";
 
+export const PLAY_PATH = "/play";
 export const gameHref = (g: Pick<GameSummary, "slug">) => `/games/${g.slug}`;
 export const mapHref = (g: Pick<GameSummary, "slug">) => `/games/${g.slug}/map`;
 export const categoryHref = (c: Pick<CategorySummary, "slug" | "gameSlug">) => `/games/${c.gameSlug}/${c.slug}`;

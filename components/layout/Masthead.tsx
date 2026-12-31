@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getArticles, getGame, getGames, getSiteSettings } from "@/lib/content";
-import { articleHref, categoryHref, gameHref, mapHref } from "@/lib/urls";
+import { articleHref, categoryHref, gameHref, mapHref, PLAY_PATH } from "@/lib/urls";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { SocialIcons } from "./SocialLinks";
 import { ThemeToggle } from "./ThemeToggle";
@@ -83,6 +83,9 @@ export async function Masthead() {
                   </li>
                 ))}
               </ul>
+              <Link href={PLAY_PATH} className="shrink-0 rounded-full px-3 py-2 hover:bg-paper-3">
+                <span className="sunset-text">Free games</span>
+              </Link>
               {topics.length ? (
                 <details className="group relative shrink-0">
                   <summary className="flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-ink hover:bg-paper-3 [&::-webkit-details-marker]:hidden">
@@ -135,6 +138,11 @@ export async function Masthead() {
                         </Link>
                       </li>
                     ))}
+                    <li>
+                      <Link href={PLAY_PATH} className="block py-3 font-display text-xl font-bold uppercase">
+                        <span className="sunset-text">Free browser games</span>
+                      </Link>
+                    </li>
                     {sections.map((s) => (
                       <li key={s.href}>
                         <Link href={s.href} className="block py-3 font-semibold text-ink-2 hover:text-ink">

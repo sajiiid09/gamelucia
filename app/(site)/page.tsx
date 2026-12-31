@@ -5,10 +5,13 @@ import { FeedFilters, LatestRail, PopularSections, SectionHead } from "@/compone
 import { ShortsRail } from "@/components/home/ShortsRail";
 import { VideoCarousel } from "@/components/home/VideoCarousel";
 import { SocialList } from "@/components/layout/SocialLinks";
+import { PlayRow } from "@/components/play/PlayRow";
 import { StoryMini, StoryOverlay, StoryRow } from "@/components/listing/StoryCard";
+import { BROWSER_GAMES } from "@/lib/browser-games";
 import { getArticles, getGame, getGames, getSiteSettings } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { mapHref } from "@/lib/urls";
+import { socialPlatform } from "@/lib/social";
+import { mapHref, PLAY_PATH } from "@/lib/urls";
 import { formatViews, getChannelVideos, YOUTUBE_CHANNELS } from "@/lib/youtube";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -99,7 +102,13 @@ export default async function HomePage() {
         </div>
       ) : null}
 
-      {/* 5. Featured: one big, two tall */}
+      {/* 5. Browser games */}
+      <section aria-labelledby="browser-games" className="container-site pt-10">
+        <SectionHead id="browser-games" title="Play free in your browser" href={PLAY_PATH} linkLabel={`All ${BROWSER_GAMES.length} games`} />
+        <PlayRow games={BROWSER_GAMES.slice(0, 4)} xUrl={settings.social.find((s) => socialPlatform(s.url) === "x")?.url} />
+      </section>
+
+      {/* 6. Featured: one big, two tall */}
       {featured.length === 3 ? (
         <section aria-labelledby="featured" className="container-site pt-10">
           <SectionHead id="featured" title="Must-Read Guides" href={game ? `/games/${game.slug}` : undefined} linkLabel={game ? `All ${game.shortTitle} guides` : undefined} />
@@ -114,7 +123,7 @@ export default async function HomePage() {
 
       <AdSlot slot="in-feed" className="container-site mt-10" />
 
-      {/* 6. Latest feed + sidebar */}
+      {/* 7. Latest feed + sidebar */}
       <div className="container-site section-gap">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
           <section aria-labelledby="latest" className="card min-w-0 scroll-mt-28 px-4 py-5 sm:px-6">

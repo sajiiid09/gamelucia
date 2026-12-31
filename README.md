@@ -124,6 +124,10 @@ sanity/                schemas + studio structure
 
 Publish articles and upload their images in Sanity Studio. Sanity is the source of truth for live content. Git ignores local editorial copies under `lib/content/seed/`, the old import script, and article assets under `public/media/gta6/`. The repository includes a synthetic article and shared game artwork for local layout checks.
 
+## Browser games
+
+`/play` lists free browser games from `lib/browser-games.ts`. To add one, add an entry and a 4:3 cover at `public/media/play/<slug>.webp`. Link only to pages run by the game's maker or rights holder: no ROM, emulator or unofficial port sites. Open each link now and then, because these sites change without notice.
+
 ## Social banners
 
 `npm run banners -- <article-slug>` draws a 1080x1350 banner into `socials/`, named by publish date. Add a hook headline, picture or crop for the article in `scripts/social-banners.json` first; without an entry it uses the title and cover. Delete banners once posted: they only come back if you name the slug again or pass `--all`.
