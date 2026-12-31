@@ -34,13 +34,15 @@ Light and dark values live in `--light-*` and `--dark-*`; `[data-theme="dark"]`,
 - Home order (mirrors GameRant): hero (`StoryOverlay` lead + `LatestRail` with centred label and "More ↓"), four-up overlay band, **Shorts** (`ShortsRail`: 5 vertical 9:16 cards from our YouTube channels' RSS via `lib/youtube.ts`, cached hourly, plays in a `<dialog>`; links to YouTube without JS), **Videos** (`VideoCarousel`, long uploads, arrows) beside **Popular in GTA 6** (numbered section tiles), **Must-Read Guides** (1 big + 2 tall overlays), in-feed ad, **Latest** feed card (filter pills + large `StoryRow`) with sidebar (Trending now, Follow us, ads), map teaser. Shelf headings use `SectionHead` (title + "See more →"). Sections hide when YouTube returns nothing.
 - Footer: brand panel (logo, description, social icons), then columns: Games, Sections, GameLucia, Follow, Spotted a mistake.
 - Section headings: `.section-title`, uppercase display face with a sunset rule running to the edge.
-- Article: chip + type, big display H1, dek, byline between rules, 16:9 hero, Quick answer card, "In this guide" (`<details>`, open), body with H2s flagged by a pink side bar, steps as a numbered card, tables with a sunset header row, changelog, author card, related cards. **No Sources section, citations or outlet credits** — articles are our own research. Right sidebar: medium rectangle, "More GTA 6" rail, Follow us card, half-page ad (sticky).
+- Article: chip + type, big display H1, dek, byline between rules, 16:9 hero, Quick answer card, "In this guide" (`<details>`, open), body with H2s flagged by a pink side bar, steps as a numbered card, tables with a sunset header row, changelog, author card, related cards. **No Sources section, citations or outlet credits** — articles are our own research. Right sidebar: "Keep reading" list, medium rectangle, Follow us card, half-page ad (sticky).
+- Article stream (`StoryStream`): when a story ends the next one follows on the same page under an "Up next" rule, up to 8 stories, then Related and the footer. Order comes from `mixStories` (a different game or film each time, newest first). The URL and tab title follow the story on screen; "Keep reading" marks the current story and ticks the read ones. Stories load on scroll only; the next story is a plain link without JavaScript.
+- Social banners (`scripts/social-banners.mts`): 1080x1350, picture over a colour panel, Antonio capitals, white GAMELUCIA tag on the seam, round logo badge inside the square-crop area. Panel colour: GTA 6 by section, everything else by title.
 
 ## Ads (portal standard units, all reserved to keep CLS at 0)
 | Slot | Where | Size reserved |
 | --- | --- | --- |
 | `header` | above the header, every page | 320x100 mobile / 728x90 desktop |
-| `sidebar-top` | top of sidebar (home, article) | 300x250, desktop only |
+| `sidebar-top` | top of sidebar (home), below "Keep reading" (article) | 300x250, desktop only |
 | `sidebar-sticky` | sticky in sidebar | 300x600, desktop only |
 | `in-article-1/2/3` | at section breaks only (before an H2, never between a heading and its text) | 336x280 |
 | `in-feed` | between home shelves | 300x250 |

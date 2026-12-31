@@ -18,6 +18,7 @@ describe("toc", () => {
       { id: "steps-3", text: "Steps", level: 2 },
     ]);
     expect(headingIds(body).get("c")?.id).toBe("steps-2");
+    expect(headingIds(body, "story--").get("c")?.id).toBe("story--steps-2");
   });
 
   it("skips empty headings and finds videos", () => {

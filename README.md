@@ -113,7 +113,7 @@ sanity/                schemas + studio structure
 
 - Rendering: Cache Components. Content routes set `ensureStatic = "navigation"` so every guide is a complete static HTML page, and `instant = false` so unknown slugs return a real 404. When the CMS is empty, each dynamic route prerenders one placeholder param that renders the 404 (Next requires at least one).
 - Structured data: Organization, WebSite + SearchAction, BreadcrumbList on every page, Article/NewsArticle, VideoObject (only with an upload date), ProfilePage, CollectionPage.
-- JavaScript on the client: the YouTube click-to-load facade and the ad unit. Navigation, menus, TOC and spoilers work without JS.
+- JavaScript on the client: the article stream, share links, the YouTube click-to-load facade and the ad unit. Navigation, menus, TOC and spoilers work without JS.
 
 ### Extending
 - **Interactive map**: `gameMap`, `markerCategory`, `mapMarker` (normalised 0–1 coordinates) already exist. The `/games/[game]/map` page renders markers as crawlable lists with `data-x`/`data-y`. Add a client viewer that enhances that list; no content migration needed.
@@ -123,6 +123,10 @@ sanity/                schemas + studio structure
 ## Editorial content
 
 Publish articles and upload their images in Sanity Studio. Sanity is the source of truth for live content. Git ignores local editorial copies under `lib/content/seed/`, the old import script, and article assets under `public/media/gta6/`. The repository includes a synthetic article and shared game artwork for local layout checks.
+
+## Social banners
+
+`npm run banners -- <article-slug>` draws a 1080x1350 banner into `socials/`, named by publish date. Add a hook headline, picture or crop for the article in `scripts/social-banners.json` first; without an entry it uses the title and cover. Delete banners once posted: they only come back if you name the slug again or pass `--all`.
 
 ## Short links
 

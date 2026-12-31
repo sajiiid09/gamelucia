@@ -62,11 +62,11 @@ export function VerificationLedger({ a }: { a: Article }) {
   );
 }
 
-export function QuickAnswer({ text }: { text?: string }) {
+export function QuickAnswer({ text, idPrefix = "" }: { text?: string; idPrefix?: string }) {
   if (!text) return null;
   return (
-    <section aria-labelledby="quick-answer" className="card border-l-4 border-accent px-5 py-4">
-      <h2 id="quick-answer" className="font-display text-xl font-bold uppercase">
+    <section aria-labelledby={`${idPrefix}quick-answer`} className="card border-l-4 border-accent px-5 py-4">
+      <h2 id={`${idPrefix}quick-answer`} className="font-display text-xl font-bold uppercase">
         <span className="sunset-text">Quick answer</span>
       </h2>
       <p className="mt-1 text-[length:var(--text-reading)] leading-relaxed text-ink">{text}</p>
@@ -74,11 +74,11 @@ export function QuickAnswer({ text }: { text?: string }) {
   );
 }
 
-export function Changelog({ a }: { a: Article }) {
+export function Changelog({ a, idPrefix = "" }: { a: Article; idPrefix?: string }) {
   if (!a.changelog.length) return null;
   return (
-    <section aria-labelledby="changes" className="font-ui">
-      <h2 id="changes" className="section-title text-2xl">
+    <section aria-labelledby={`${idPrefix}changes`} className="font-ui">
+      <h2 id={`${idPrefix}changes`} className="section-title text-2xl">
         What changed
       </h2>
       <ul className="mt-1">

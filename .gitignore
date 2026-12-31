@@ -57,3 +57,6 @@ next-env.d.ts
 # short-link exports (scripts/short-links-export.ts)
 /short-links.json
 /short-links.csv
+
+# social banners (npm run banners); local only, deleted once posted
+/socials/

@@ -196,12 +196,13 @@ function Compact({ shortId, url, title }: Omit<Props, "variant">) {
 }
 
 export function ShareLinks(props: Props) {
+  const headingId = useId();
   if (props.variant === "compact") return <Compact {...props} />;
   return (
-    <section aria-labelledby="share-heading" className="card overflow-hidden">
+    <section aria-labelledby={headingId} className="card overflow-hidden">
       <div className="sunset-bar h-1" aria-hidden="true" />
       <div className="p-5">
-        <h2 id="share-heading" className="section-title text-2xl">
+        <h2 id={headingId} className="section-title text-2xl">
           Share this story
         </h2>
         <p className="mt-1 mb-4 text-sm text-ink-2">Copy a short link for each platform, or post it directly.</p>
