@@ -113,8 +113,8 @@ function components(ids: ReturnType<typeof headingIds>): PortableTextComponents 
  * Renders Portable Text. `slots` inserts server-rendered nodes (ads) after the
  * given top-level block index, never before the first heading.
  */
-export function PortableBody({ value, slots = {} }: { value: Body; slots?: Record<number, React.ReactNode> }) {
-  const ids = headingIds(value);
+export function PortableBody({ value, slots = {}, idPrefix = "" }: { value: Body; slots?: Record<number, React.ReactNode>; idPrefix?: string }) {
+  const ids = headingIds(value, idPrefix);
   const comps = components(ids);
   const blocks = value as ({ _key: string; _type: string } & Record<string, unknown>)[];
   const cuts = Object.keys(slots)

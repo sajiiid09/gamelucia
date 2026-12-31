@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
+    "banners": "node --env-file=.env.local scripts/social-banners.mts",
     "sanity:typegen": "sanity schema extract --path sanity/schema.json && sanity typegen generate"
   },
   "dependencies": {
